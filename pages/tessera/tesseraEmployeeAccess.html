@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Access | Tessera Systems</title>
+  <link rel="icon" href="../../media/ts-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../media/ts-favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="stylesheet" href="../../css/tessera.css">
+  <link rel="stylesheet" href="../../css/cruze.css">
+</head>
+<body class="rp">
+
+  <!-- Employee Access: the log-in page of the Records Processing web application
+       (hosted on W/64). Theatrical only: nothing here is a form, nothing is typed,
+       collected, checked or stored. "Log in" is a plain link. -->
+
+  <div class="rp-bar">
+    <span class="rp-bar__app">Records Processing</span>
+    <span class="rp-bar__sep" aria-hidden="true"></span>
+    <span class="rp-bar__sys w64-os">W<span class="w64-os__slash">/</span>64</span>
+  </div>
+
+  <main class="rp-main">
+    <div class="rp-mark"><span class="ts-logo" aria-hidden="true"></span></div>
+
+    <div class="rp-col">
+      <header class="rp-head">
+        <span class="rp-dash" aria-hidden="true"></span>
+        <p class="rp-head__co">Tessera Systems</p>
+        <p class="rp-head__app">Records Processing</p>
+      </header>
+
+      <section class="rp-auth" aria-labelledby="rp-login-title">
+        <h1 class="rp-index__title" id="rp-login-title">Log in</h1>
+
+        <div class="rp-auth__panel">
+          <dl class="rp-fields">
+            <dt>Username:</dt>
+            <dd><span class="rp-fields__box w64-sunken">records</span></dd>
+            <dt>Password:</dt>
+            <dd><span class="rp-fields__box w64-sunken"><span class="rp-fields__dots" aria-hidden="true">●●●●●●●●●●</span><span class="ts-vh">saved</span></span></dd>
+            <dt class="rp-fields__blank" aria-hidden="true"></dt>
+            <dd>
+              <span class="rp-check">
+                <span class="rp-check__box w64-sunken" aria-hidden="true"><svg viewBox="0 0 10 10" focusable="false"><path d="M1 5l3 3 5-7" fill="none" stroke="#0f1514" stroke-width="2"/></svg></span>
+                <span>Remember password<span class="ts-vh"> (checked)</span></span>
+              </span>
+            </dd>
+          </dl>
+
+          <div class="rp-auth__actions">
+            <a class="w64-btn w64-btn--default" id="rp-login" href="tesseraRecords.html">Log in</a>
+            <a class="w64-btn" href="tessera.html">Cancel</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../scripts/cruze.js"></script>
+  <script src="../../scripts/tessera.js"></script>
+</body>
+</html>

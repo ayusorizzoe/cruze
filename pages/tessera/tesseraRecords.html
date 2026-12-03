@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-browser-address="tesserasystems.com/employee-access/records">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Records Processing | Tessera Systems</title>
+  <link rel="icon" href="../../media/ts-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../media/ts-favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="stylesheet" href="../../css/tessera.css">
+  <link rel="stylesheet" href="../../css/cruze.css">
+</head>
+<body class="rp">
+
+  <!-- Records Processing: Tessera's web-based institutional records application,
+       served from W/64 machines (a fictional legacy operating system still in
+       professional use at Tessera). Reached from Employee Access. Not registered
+       as a page in Cruze, so the records are never indexed or offered as search
+       results. Each record has its own address (#cabinet, #annual-leave,
+       #storage-wing-c, #property-damage, #water-level-statement); Back returns to the index. -->
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="rp-i-folder" viewBox="0 0 26 20"><path d="M1.5 4.5V18.5h21l2-10h-19l-2 10M1.5 4.5V1.5h7l2 2h10v5" fill="none" stroke="#0f1514" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="rp-i-doc" viewBox="0 0 18 22"><path d="M2.5 1.5h8.5l4.5 4.5v14.5h-13z" fill="#fff" stroke="#0f1514" stroke-width="1.2"/><path d="M11 1.5v4.5h4.5" fill="none" stroke="#0f1514" stroke-width="1.2"/><path d="M5 10h8M5 13h8M5 16h5" stroke="#00756f" stroke-width="1.2"/></symbol>
+    <symbol id="rp-i-up" viewBox="0 0 14 14"><path d="M12 7H3M7 3L3 7l4 4" fill="none" stroke="#0f1514" stroke-width="1.6"/></symbol>
+    <symbol id="rp-i-prev" viewBox="0 0 14 14"><path d="M9 3L5 7l4 4" fill="none" stroke="#0f1514" stroke-width="1.6"/></symbol>
+    <symbol id="rp-i-next" viewBox="0 0 14 14"><path d="M5 3l4 4-4 4" fill="none" stroke="#0f1514" stroke-width="1.6"/></symbol>
+    <symbol id="rp-i-user" viewBox="0 0 14 14"><circle cx="7" cy="4.5" r="2.6" fill="#8fbcb6" stroke="#22403d"/><path d="M2 13c0-3 2.2-4.6 5-4.6s5 1.6 5 4.6z" fill="#8fbcb6" stroke="#22403d"/></symbol>
+  </svg>
+
+  <div class="rp-bar">
+    <span class="rp-bar__app">Records Processing</span>
+    <span class="rp-bar__sep" aria-hidden="true"></span>
+    <span class="rp-bar__sys w64-os">W<span class="w64-os__slash">/</span>64</span>
+    <span class="rp-bar__user"><svg aria-hidden="true" focusable="false"><use href="#rp-i-user"/></svg>records</span>
+    <a class="w64-btn" href="tessera.html">Log out</a>
+  </div>
+
+  <main class="rp-main" id="rp-main">
+    <div class="rp-mark"><span class="ts-logo" aria-hidden="true"></span></div>
+
+    <div class="rp-col">
+      <header class="rp-head">
+        <span class="rp-dash" aria-hidden="true"></span>
+        <p class="rp-head__co">Tessera Systems</p>
+        <p class="rp-head__app">Records Processing</p>
+      </header>
+
+      <!-- ===== Index ===== -->
+      <section id="rp-index" aria-labelledby="rp-index-title">
+        <h1 class="rp-index__title" id="rp-index-title">Index of /records_processing</h1>
+        <table class="rp-table">
+          <thead>
+            <tr><th scope="col">Name</th><th scope="col">Department</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="rp-folder"><svg aria-hidden="true" focusable="false"><use href="#rp-i-folder"/></svg>records_processing/</span></td>
+              <td class="rp-dept"></td>
+            </tr>
+            <tr>
+              <td><span class="rp-entry"><span class="rp-entry__arrow" aria-hidden="true">↳</span><svg aria-hidden="true" focusable="false"><use href="#rp-i-doc"/></svg><a class="rp-link" href="#cabinet" data-doc="cabinet"><span class="rp-entry__no">01</span> Cabinet not supplying documents</a></span></td>
+              <td class="rp-dept">Maintenance Services</td>
+            </tr>
+            <tr>
+              <td><span class="rp-entry"><span class="rp-entry__arrow" aria-hidden="true">↳</span><svg aria-hidden="true" focusable="false"><use href="#rp-i-doc"/></svg><a class="rp-link" href="#annual-leave" data-doc="annual-leave"><span class="rp-entry__no">02</span> Annual leave request</a></span></td>
+              <td class="rp-dept">Employee Services</td>
+            </tr>
+            <tr>
+              <td><span class="rp-entry"><span class="rp-entry__arrow" aria-hidden="true">↳</span><svg aria-hidden="true" focusable="false"><use href="#rp-i-doc"/></svg><a class="rp-link" href="#storage-wing-c" data-doc="storage-wing-c"><span class="rp-entry__no">03</span> Storage Wing C — incomplete inspection</a></span></td>
+              <td class="rp-dept">Facilities and Infrastructure</td>
+            </tr>
+            <tr>
+              <td><span class="rp-entry"><span class="rp-entry__arrow" aria-hidden="true">↳</span><svg aria-hidden="true" focusable="false"><use href="#rp-i-doc"/></svg><a class="rp-link" href="#property-damage" data-doc="property-damage"><span class="rp-entry__no">04</span> Property damage assessment</a></span></td>
+              <td class="rp-dept">Facilities and Infrastructure</td>
+            </tr>
+            <tr>
+              <td><span class="rp-entry"><span class="rp-entry__arrow" aria-hidden="true">↳</span><svg aria-hidden="true" focusable="false"><use href="#rp-i-doc"/></svg><a class="rp-link" href="#water-level-statement" data-doc="water-level-statement"><span class="rp-entry__no">05</span> Laguna Honda — public water level statement</a></span></td>
+              <td class="rp-dept">Environmental Services</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="rp-count">5 documents</p>
+      </section>
+
+      <!-- ===== Document viewer ===== -->
+      <section id="rp-viewer" aria-labelledby="rp-viewer-title">
+        <nav class="rp-crumbs" aria-label="Location">
+          <a href="#" data-action="close">/records_processing</a><span class="rp-crumbs__sep" aria-hidden="true"> / </span><h2 class="rp-crumbs__here" id="rp-viewer-title" tabindex="-1">Records</h2>
+        </nav>
+        <div class="rp-toolbar" role="toolbar" aria-label="Document">
+          <button class="w64-btn" type="button" data-action="close"><svg aria-hidden="true" focusable="false"><use href="#rp-i-up"/></svg>Index</button>
+          <button class="w64-btn" type="button" data-action="prev"><svg aria-hidden="true" focusable="false"><use href="#rp-i-prev"/></svg>Previous</button>
+          <button class="w64-btn" type="button" data-action="next">Next<svg aria-hidden="true" focusable="false"><use href="#rp-i-next"/></svg></button>
+          <span class="rp-toolbar__count" data-count></span>
+        </div>
+
+        <div class="rp-docs" id="rp-docs">
+
+<!-- ========== 01 Cabinet not supplying documents (maintenance request, forwarded) ========== -->
+<article class="rp-doc rp-doc--split doc-thread" id="cabinet" data-title="Cabinet not supplying documents" aria-label="Cabinet not supplying documents" tabindex="-1">
+  <h3 class="ts-vh">Cabinet not supplying documents</h3>
+  <div class="doc-artifacts doc-artifacts--pair">
+    <!-- W/64 cascade: the scan behind, the photograph in front, offset. -->
+    <div class="doc-pile doc-pile--card">
+      <!-- TS-D01 cabinet photograph. -->
+      <figure class="doc-photo doc-photo--print" data-asset="TS-D01">
+        <a class="doc-inspect" href="../../media/ts-cabinet.jpeg" data-inspect><img class="ts-photo" src="../../media/ts-cabinet.jpeg" width="1086" height="1448" alt="Photograph of a teal metal filing cabinet in an office, its bottom drawer pulled open and empty." loading="lazy" decoding="async"></a>
+      </figure>
+      <!-- TS-S01 on-site intervention card: a printed card, scanned. Supplementary;
+           issued by the ticket's 10:55 escalation. -->
+      <figure class="doc-scan doc-scan--card" data-asset="TS-S01">
+        <a class="doc-inspect doc-scan__page" href="../../media/ts-intervention-card.jpeg" data-inspect><img src="../../media/ts-intervention-card.jpeg" width="1623" height="914" alt="Scanned on-site intervention card from Maintenance Services. Full text follows." loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    <div class="doc-scan__bar">
+        <details class="doc-text">
+          <summary class="w64-btn">Text version</summary>
+          <div class="doc-text__body">
+            <p>Maintenance Services</p>
+            <p><strong>On-site intervention</strong></p>
+            <dl class="doc-text__fields">
+              <div><dt>Location:</dt> <dd>Records Processing</dd></div>
+              <div><dt>Reported by:</dt> <dd>Helen Falke</dd></div>
+              <div><dt>Reported by:</dt> <dd>Mark Fernandez</dd></div>
+              <div><dt>Report:</dt> <dd>Cabinet remains empty after closing and reopening the drawer.</dd></div>
+              <div><dt>Action requested:</dt> <dd>Inspect integrity of the cabinet.</dd></div>
+              <div><dt>Status:</dt> <dd>Pending</dd></div>
+            </dl>
+          </div>
+        </details>
+    </div>
+  </div>
+  <div class="doc-texts">
+    <div class="doc-page">
+      <header class="doc-lh">
+        <span class="ts-logotype" role="img" aria-label="Tessera Systems"></span>
+        <p class="doc-lh__dept">Maintenance Services</p>
+      </header>
+
+      <dl class="doc-mailhead" aria-label="Message header">
+        <div><dt>From:</dt> <dd>Helen Falke</dd></div>
+        <div><dt>To:</dt> <dd>Mark Fernandez</dd></div>
+        <div><dt>Subject:</dt> <dd>Cabinet not supplying documents</dd></div>
+      </dl>
+
+
+      <h4 class="doc-h">Forwarded correspondence</h4>
+      <div class="doc-conv">
+        <div class="doc-conv__row is-system is-status"><p class="doc-conv__who">System</p> <p class="doc-conv__line">Status: <span class="doc-status doc-status--open">Open</span></p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:24</span> — Helen Falke</p> <p class="doc-conv__line">The cabinet has been empty since 10:15. Ordinarily, I can remove several hundred documents, close the drawer and reopen it to find it completely full again. This morning it has remained empty. In eleven months, I have never encountered this problem. Apparently, completing my work is negatively affecting my performance score. Please advise.</p></div>
+        <div class="doc-conv__row is-system"><p class="doc-conv__who"><span class="doc-conv__time">10:24</span> — System</p> <p class="doc-conv__line">Time spent awaiting maintenance does not automatically qualify as productive time.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:31</span> — Mark Fernandez</p> <p class="doc-conv__line">Have you spoken to your supervisor?</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:34</span> — Helen Falke</p> <p class="doc-conv__line">She suggested I use the time to familiarize myself with the software.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:35</span> — Mark Fernandez</p> <p class="doc-conv__line">Half the department used to call you whenever that software stopped working.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:36</span> — Helen Falke</p> <p class="doc-conv__line">Indeed, sweetheart. Indeed.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:38</span> — Mark Fernandez</p> <p class="doc-conv__line">I still think you should have copied me on that request to return to development.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:42</span> — Helen Falke</p> <p class="doc-conv__line">They felt my current position was better suited to my interpersonal skills. Which is fascinating, considering I have absolutely none.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:44</span> — Mark Fernandez</p> <p class="doc-conv__line">You were doing fine in development.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:46</span> — Helen Falke</p> <p class="doc-conv__line">Remember when they used to put me in meetings with investors? Same brain, same degree, considerably better hair. Somehow I’m no longer qualified to speak to a man in a suit.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:48</span> — Mark Fernandez</p> <p class="doc-conv__line">They can’t seriously expect us to believe your detransition had nothing to do with it.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:50</span> — Helen Falke</p> <p class="doc-conv__line">Everybody’s been exceptionally nice about it. That’s the beautiful part. I’ve never been treated with such courtesy while being so thoroughly fucked over.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:52</span> — Mark Fernandez</p> <p class="doc-conv__line">I’m sorry, dude.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who"><span class="doc-conv__time">10:54</span> — Helen Falke</p> <p class="doc-conv__line">It’s alright. Come fix my stupid cabinet.</p></div>
+        <div class="doc-conv__row is-system"><p class="doc-conv__who"><span class="doc-conv__time">10:55</span> — System</p> <p class="doc-conv__line">This request has been escalated to on-site maintenance.</p></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 02 Annual leave request (personnel form) ========== -->
+<article class="rp-doc rp-doc--split doc-form" id="annual-leave" data-title="Annual leave request" aria-label="Annual leave request" tabindex="-1">
+  <h3 class="ts-vh">Annual leave request</h3>
+  <div class="doc-artifacts">
+    <!-- TS-S02 annual leave request form ES-377, scanned. Replaces the HTML form
+         fields; the approved field text is kept in the text version below. -->
+    <figure class="doc-scan" data-asset="TS-S02">
+      <a class="doc-inspect doc-scan__page" href="../../media/ts-annual-leave-form.jpeg" data-inspect><img src="../../media/ts-annual-leave-form.jpeg" width="1103" height="1426" alt="Scanned annual leave request form from Employee Services, stamped approved. Text version follows." loading="lazy" decoding="async"></a>
+      <figcaption class="doc-scan__bar">
+        <details class="doc-text">
+          <summary class="w64-btn">Text version</summary>
+          <div class="doc-text__body">
+            <p>Employee Services</p>
+            <p><strong>Annual leave request</strong></p>
+            <dl class="doc-text__fields">
+              <div><dt>Employee:</dt> <dd>Helen Falke</dd></div>
+              <div><dt>Reason for absence:</dt> <dd>Family visit</dd></div>
+              <div><dt>Status:</dt> <dd>Approved</dd></div>
+            </dl>
+          </div>
+        </details>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="doc-texts">
+    <!-- The correspondence stays as text (approved). The printed scan in
+         media/ts-annual-leave-correspondence.jpeg has superseded dialogue
+         and is kept unused, as production history. -->
+    <div class="doc-page doc-page--continued">
+      <header class="doc-lh">
+        <span class="ts-logotype" role="img" aria-label="Tessera Systems"></span>
+        <p class="doc-lh__dept">Employee Services</p>
+      </header>
+
+      <dl class="doc-mailhead" aria-label="Message header">
+        <div><dt>From:</dt> <dd>Helen Falke</dd></div>
+        <div><dt>To:</dt> <dd>Mark Fernandez</dd></div>
+        <div><dt>Subject:</dt> <dd>Annual leave request</dd></div>
+      </dl>
+
+      <section class="doc-fwd" aria-labelledby="annual-leave-fwd">
+        <h4 class="doc-h" id="annual-leave-fwd">Forwarded to Mark Fernandez</h4>
+        <div class="doc-conv">
+          <div class="doc-conv__row is-system is-status"><p class="doc-conv__who">System</p> <p class="doc-conv__line">Status: <span class="doc-status doc-status--approved">Approved</span></p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Well, it appears I’ve been invited to Christmas. A remarkable development in the history of my family.</p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">At your mother’s?</p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Yeah. Apparently we’re doing the whole thing this year. My aunt’s coming down with the kids.</p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">That’s nice, Leni. Are you looking forward to it?</p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Embarrassingly so.</p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">You’ve been wanting this for years, Leni.</p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Because three years ago my mother couldn’t figure out how to introduce me to her sister, and now she’s asking what I’d like for Christmas as though I’ve been away at sea.</p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">You can be happy about going, dude. It doesn’t mean you’re okay with what happened.</p></div>
+          <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">I know. I just wish she’d missed me a little more when I was her son.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 03 Storage Wing C, incomplete inspection (inspection report) ========== -->
+<article class="rp-doc rp-doc--split doc-report" id="storage-wing-c" data-title="Storage Wing C — incomplete inspection" aria-label="Storage Wing C — incomplete inspection" tabindex="-1">
+  <h3 class="ts-vh">Storage Wing C — incomplete inspection</h3>
+  <div class="doc-artifacts doc-artifacts--pair">
+    <!-- W/64 cascade: the scan behind, the photograph in front, offset. -->
+    <div class="doc-pile">
+      <!-- TS-D03 the printed photograph attached to the inspection. -->
+      <figure class="doc-photo doc-photo--print" data-asset="TS-D03">
+        <a class="doc-inspect" href="../../media/ts-storage-corridor.jpeg" data-inspect><img class="ts-photo" src="../../media/ts-storage-corridor.jpeg" width="1510" height="941" alt="A very long, empty storage corridor under fluorescent lights, rows of teal roll-up doors receding into the distance; a sign beside the nearest door reads C-127." loading="lazy" decoding="async"></a>
+        <figcaption>Photograph taken outside room C-127</figcaption>
+      </figure>
+      <!-- TS-S03 lighting inspection form FL-IN-209, scanned. Replaces the HTML
+           report fields and remark; the approved text is kept in the text version. -->
+      <figure class="doc-scan" data-asset="TS-S03">
+        <a class="doc-inspect doc-scan__page" href="../../media/ts-lighting-inspection.jpeg" data-inspect><img src="../../media/ts-lighting-inspection.jpeg" width="1103" height="1426" alt="Scanned lighting inspection report for Storage Wing C, marked incomplete, stamped and unsigned. Text version follows." loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    <div class="doc-scan__bar">
+        <details class="doc-text">
+          <summary class="w64-btn">Text version</summary>
+          <div class="doc-text__body">
+            <p>Facilities and Infrastructure</p>
+            <p><strong>Lighting inspection | Storage Wing C</strong></p>
+            <dl class="doc-text__fields">
+              <div><dt>Technician:</dt> <dd>Mark Fernandez</dd></div>
+              <div><dt>Status:</dt> <dd>Incomplete</dd></div>
+            </dl>
+            <p>Inspection suspended after three hours. The supplied floor plan terminates at room C-80.</p>
+          </div>
+        </details>
+    </div>
+  </div>
+  <div class="doc-texts">
+    <div class="doc-page doc-page--continued">
+      <header class="doc-lh">
+        <span class="ts-logotype" role="img" aria-label="Tessera Systems"></span>
+        <p class="doc-lh__dept">Facilities and Infrastructure</p>
+      </header>
+
+      <dl class="doc-mailhead" aria-label="Message header">
+        <div><dt>From:</dt> <dd>Mark Fernandez</dd></div>
+        <div><dt>To:</dt> <dd>Helen Falke</dd></div>
+        <div><dt>Subject:</dt> <dd>Lighting inspection | Storage Wing C</dd></div>
+      </dl>
+
+      <h4 class="doc-h">Forwarded correspondence</h4>
+      <div class="doc-conv">
+        <div class="doc-conv__row is-system is-status"><p class="doc-conv__who">System</p> <p class="doc-conv__line">Status: <span class="doc-status doc-status--incomplete">Incomplete</span></p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">They’re asking me to estimate the percentage of the corridor I’ve inspected. How am I supposed to do that?</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Pick a number you feel emotionally attached to.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">Leni, I have to sign this.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Well, don’t sign anything until I get back. I’m leaving at four today.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">Everything alright?</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Hair appointment. I’ve become one of those women who looks forward to spending two hours at the hairdresser’s. Terrific development, actually.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">I remember you cutting it yourself in the bathroom. Your mother was furious.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">I couldn’t stand it back then. I also thought I’d spend the rest of my life writing software, so clearly I wasn’t particularly gifted at predicting the future.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">Fair enough.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">It’s funny. There are things about being a woman that I really enjoy now that I couldn’t stand before. I don’t entirely understand it, but I’m having a pretty good time.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">Good. Send me a picture when you’re done.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Look at you. One of the girls.</p></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 04 Property damage assessment (incident report) ========== -->
+<article class="rp-doc rp-doc--split doc-report" id="property-damage" data-title="Property damage assessment" aria-label="Property damage assessment" tabindex="-1">
+  <h3 class="ts-vh">Property damage assessment</h3>
+  <div class="doc-artifacts doc-artifacts--pair">
+    <!-- W/64 cascade: the scan behind, the photograph in front, offset. -->
+    <div class="doc-pile">
+      <!-- TS-D04 supporting photograph (not part of the scan). -->
+      <figure class="doc-photo doc-photo--print" data-asset="TS-D04">
+        <a class="doc-inspect" href="../../media/ts-damaged-wall.jpeg" data-inspect><img class="ts-photo" src="../../media/ts-damaged-wall.jpeg" width="1231" height="715" alt="An industrial building's exterior wall with a dark scorch mark running up from the base." loading="lazy" decoding="async"></a>
+        <figcaption>Photograph of damaged exterior wall</figcaption>
+      </figure>
+      <!-- TS-S04 Mark's assessment memo MEM-82, scanned. Replaces the HTML
+           letterhead, title, classification, assessor and findings; their text is
+           kept in the text version below. -->
+      <figure class="doc-scan" data-asset="TS-S04">
+        <a class="doc-inspect doc-scan__page" href="../../media/ts-damage-assessment.jpeg" data-inspect><img src="../../media/ts-damage-assessment.jpeg" width="1103" height="1426" alt="Scanned property damage assessment memo from Facilities and Infrastructure. Text version follows." loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    <div class="doc-scan__bar">
+        <details class="doc-text">
+          <summary class="w64-btn">Text version</summary>
+          <div class="doc-text__body">
+            <p>Facilities and Infrastructure</p>
+            <p><strong>Property damage assessment</strong></p>
+            <dl class="doc-text__fields">
+              <div><dt>Incident classification:</dt> <dd>Suspected deliberate damage</dd></div>
+              <div><dt>Assessed by:</dt> <dd>Mark Fernandez</dd></div>
+            </dl>
+            <p>Damage to exterior wall: superficial.</p>
+            <p>Operational interruption: none.</p>
+            <p>Cause: undetermined.</p>
+          </div>
+        </details>
+    </div>
+  </div>
+  <div class="doc-texts">
+    <div class="doc-page doc-page--continued">
+      <header class="doc-lh">
+        <span class="ts-logotype" role="img" aria-label="Tessera Systems"></span>
+        <p class="doc-lh__dept">Facilities and Infrastructure</p>
+      </header>
+
+      <dl class="doc-mailhead" aria-label="Message header">
+        <div><dt>From:</dt> <dd>Helen Falke</dd></div>
+        <div><dt>To:</dt> <dd>Mark Fernandez</dd></div>
+        <div><dt>Subject:</dt> <dd>Property damage assessment</dd></div>
+      </dl>
+
+      <h4 class="doc-h">Forwarded correspondence</h4>
+      <div class="doc-conv">
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Well, somebody’s had a productive weekend.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">We don’t actually know what happened.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">I’m sure somebody upstairs is terribly excited about the prospect of domestic terrorism.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">Could you not?</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">What do you want from me? I’m looking at a photograph of a slightly discolored wall.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">It’s not the wall I’m concerned about. People work in that building. I work in that building.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">I know, darling. I’m very fond of several of its contents.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">I also don’t think everybody who works here is as miserable as you think they are. This is the first job I’ve had where I haven’t needed another job.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Yes, and I’m genuinely delighted for you. But I find it a little depressing that everybody’s so grateful to have a job that we’ve essentially given these people a town.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">What was the alternative? You remember what it was like here before.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Of course I remember. I left.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">Some of us couldn’t.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Yeah. That’s fair.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">Anyway, I have to attend a security briefing on Thursday. Apparently it’s mandatory.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Do let me know when they start issuing helmets.</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Mark Fernandez</p> <p class="doc-conv__line">Are we still having dinner on Thursday?</p></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Of course. Oh, before I forget.</p></div>
+        <div class="doc-conv__row doc-conv__row--attach"><p class="doc-conv__who">Helen Falke</p> <div class="doc-conv__line"><a class="doc-inspect doc-attach" href="../../media/ts-helen-mark.jpeg" data-inspect><img src="../../media/ts-helen-mark.jpeg" width="1137" height="1260" alt="Instant photograph of Helen Falke and Mark Fernandez embracing in an office corridor." loading="lazy" decoding="async"></a></div></div>
+        <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Don’t make me regret sending you this.</p></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 05 Laguna Honda, public water level statement (publication draft) ========== -->
+<article class="rp-doc doc-draft" id="water-level-statement" data-title="Laguna Honda — public water level statement" aria-label="Laguna Honda — public water level statement" tabindex="-1">
+  <h3 class="ts-vh">Laguna Honda — public water level statement</h3>
+  <div class="doc-page">
+    <header class="doc-lh">
+      <span class="ts-logotype" role="img" aria-label="Tessera Systems"></span>
+      <p class="doc-lh__dept">Environmental Services</p>
+    </header>
+
+    <dl class="doc-mailhead" aria-label="Message header">
+      <div><dt>From:</dt> <dd>Helen Falke</dd></div>
+      <div><dt>To:</dt> <dd>Environmental Services</dd></div>
+      <div><dt>Subject:</dt> <dd>Laguna Honda | Public statement</dd></div>
+    </dl>
+
+    <!-- The draft stays native text: quoted at the head of the thread it
+         prompted (legacy e-mail quoting), with its publication status. -->
+    <h4 class="doc-h">Internal correspondence</h4>
+    <blockquote class="doc-quote">
+      <div class="doc-quote__head">
+        <p class="doc-quote__title">Laguna Honda | Public statement</p>
+        <p class="doc-proof__status"><span class="doc-status doc-status--approved">Approved for publication</span></p>
+      </div>
+      <p class="doc-quote__body">Despite recent concerns raised by residents and park staff, measurements confirm that water levels at Laguna Honda remain within the normal range.</p>
+    </blockquote>
+    <div class="doc-conv">
+      <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Haven’t we lost over a meter of water since January?</p></div>
+      <div class="doc-conv__row"><p class="doc-conv__who">Environmental Services</p> <p class="doc-conv__line">That is correct.</p></div>
+      <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Then how are we still within the normal range?</p></div>
+      <div class="doc-conv__row"><p class="doc-conv__who">Environmental Services</p> <p class="doc-conv__line">The normal range was revised in April and again in July to reflect current operating conditions.</p></div>
+      <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">So the water keeps going down and we keep changing what we consider normal?</p></div>
+      <div class="doc-conv__row"><p class="doc-conv__who">Environmental Services</p> <p class="doc-conv__line">The previous range is no longer representative of current conditions.</p></div>
+      <div class="doc-conv__row"><p class="doc-conv__who">Helen Falke</p> <p class="doc-conv__line">Fantastic. I’ll let the gentleman at the reservoir know that his problem has been resolved linguistically.</p></div>
+    </div>
+  </div>
+</article>
+
+        </div>
+        <div class="rp-toolbar rp-toolbar--end" role="toolbar" aria-label="Document (end)">
+          <button class="w64-btn" type="button" data-action="close"><svg aria-hidden="true" focusable="false"><use href="#rp-i-up"/></svg>Index</button>
+          <button class="w64-btn" type="button" data-action="prev"><svg aria-hidden="true" focusable="false"><use href="#rp-i-prev"/></svg>Previous</button>
+          <button class="w64-btn" type="button" data-action="next">Next<svg aria-hidden="true" focusable="false"><use href="#rp-i-next"/></svg></button>
+          <span class="rp-toolbar__count" data-count></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../scripts/cruze.js"></script>
+  <script src="../../scripts/tessera.js"></script>
+</body>
+</html>

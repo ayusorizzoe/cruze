@@ -1,73 +1,55 @@
+/* ==========================================================================
+   Tessera Systems (rebuilt 2026-12-02; completed 2026-12-03)
+   Home: the tracking scene in the hero (canvas, decorative).
+   Employee Access: focus the default button.
+   Records Processing (a web application served from W/64): the index, the
+   record viewer (one address per record, Previous / Next, Escape, Back),
+   and click-to-enlarge for scans and photographs (wider than the screen
+   for scans on phones, panned by touch or arrow keys).
+   No credentials exist anywhere: nothing is typed, sent, checked or stored.
+   ========================================================================== */
+
+/* ========== HOME: TRACKING SCENE ==========
+   Adapted from the retired prototype's hero (commit dcf39a6), keeping what
+   made it work, in the site's light palette: a restrained wireframe
+   landscape, a faint network, small diamond markers with fading trails, monospace labels on leader
+   lines, a slow forward drift. What it shows has changed with the company:
+   where a border once ran there are now routes (road, sea lane, air), and
+   the markers are consignments of critical material being tracked along
+   them, each with an identifier and a status. The old border posts are now
+   checkpoints that light up as a consignment passes and is logged.
+   Decorative (aria-hidden); the camera rises a little as the page scrolls;
+   pauses off-screen; a still frame with reduced motion. */
 (function () {
   'use strict';
-
-  var root = document.body;
-  root.classList.add('ts-js');
-
+  var canvas = document.querySelector('.ts-scene__canvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var band = canvas.closest('.ts-hero') || canvas.parentNode;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   var FRAME_MS = 1000 / 30;
-
-  /* ========== MAIN ========== */
-
-  /* Helpers */
+  var MONO = 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-
-  // small deterministic value noise
-  function hash(i, j) {
-    var h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
-    return h - Math.floor(h);
-  }
+  function hash(i, j) { var h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); }
   function noise(x, y) {
-    var i = Math.floor(x), j = Math.floor(y);
-    var fx = x - i, fy = y - j;
+    var i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
     var ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
     var a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
     return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
   }
-  function fbm(x, y) {
-    var v = 0, amp = 0.5;
-    for (var o = 0; o < 4; o++) { v += amp * noise(x, y); x *= 2.03; y *= 2.03; amp *= 0.5; }
-    return v;
-  }
+  function fbm(x, y) { var v = 0, amp = 0.5; for (var o = 0; o < 4; o++) { v += amp * noise(x, y); x *= 2.03; y *= 2.03; amp *= 0.5; } return v; }
   function rand(seed) { return hash(seed * 1.37, seed * 7.91); }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + clamp(a, 0, 1).toFixed(3) + ')'; }
 
-  function loop(el, draw) {
-    var visible = false, raf = 0, last = 0;
-    function tick(now) {
-      raf = 0;
-      if (!visible || document.hidden) return;
-      raf = requestAnimationFrame(tick);
-      if (now - last < FRAME_MS) return;
-      last = now;
-      draw(now / 1000);
-    }
-    function start() { if (!raf) raf = requestAnimationFrame(tick); }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting;
-        if (visible) start();
-      }).observe(el);
-    } else { visible = true; start(); }
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && visible) start(); });
-  }
-
-  function fit(canvas) {
-    var r = canvas.getBoundingClientRect();
-    var w = Math.max(1, Math.round(r.width * DPR)), h = Math.max(1, Math.round(r.height * DPR));
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; return true; }
-    return false;
-  }
-
-  /* The world */
-
-  var LAND = [200, 193, 166], SEA = [95, 169, 198], ACC = [138, 143, 240], TXT = [233, 235, 241];
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')'; }
+  var LAND = [92, 100, 96], SEA = [40, 120, 138], ACC = [0, 117, 111], TXT = [15, 21, 20];
+  var GROUND = '#fbfcfc';
 
   function coast(zw) { return 0.42 + 0.28 * Math.sin(zw * 0.55) + 0.12 * Math.sin(zw * 1.7 + 1.3); }
-  function border(zw) { return -0.13 + 0.1 * Math.sin(zw * 0.38 + 2.1) + 0.03 * Math.sin(zw * 1.45); }
+  function road(zw) { return -0.13 + 0.1 * Math.sin(zw * 0.38 + 2.1) + 0.03 * Math.sin(zw * 1.45); }
+  function lane(zw) { return coast(zw) + 0.6 + 0.08 * Math.sin(zw * 0.5); }
   function height(x, zw, t) {
     var c = coast(zw);
     if (x > c) return 0.008 * Math.sin(x * 11 + zw * 6 + t * 1.2);
@@ -75,646 +57,484 @@
     var ridge = 1 - Math.abs(fbm(x * 1.1 + 4.2, zw * 0.9) * 2 - 1);
     return land * (0.025 + 0.2 * Math.pow(ridge, 2.4) + 0.04 * fbm(x * 3, zw * 3));
   }
-  var POST_EVERY = 0.5;
-  function postLabel(k) { return 'BND ' + (20 + (k / 4) % 80).toFixed(0) + '.' + ('0' + Math.floor(rand(k) * 100)).slice(-2); }
-  var MONO = '"IBM Plex Mono", ui-monospace, monospace';
 
-  /* Header and navigation */
+  var Z_NEAR = 0.55, Z_FAR = 7.2, DZ = 0.13, CAM_H = 0.5, SPEED = 0.05, CHECK_EVERY = 0.5, T0 = 6.0;
+  var W, H, f, cx, hz, narrow;
 
-  var header = document.querySelector('.ts-header');
-  function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // consignments: lane, speed (world units / s, + towards the viewer), phase, id, status
+  var ROUTES = [
+    { lane: road, sp: 0.16, ph: 0.05, id: 'CN-0418', st: 'IN TRANSIT' },
+    { lane: road, sp: 0.16, ph: 0.55, id: 'CN-0422', st: 'IN TRANSIT' },
+    { lane: road, sp: -0.12, ph: 0.3, id: 'CN-0397', st: 'RETURNING' },
+    { lane: lane, sp: 0.07, ph: 0.2, id: 'CN-2207', st: 'AT SEA' },
+    { lane: lane, sp: 0.07, ph: 0.72, id: 'CN-2213', st: 'AT SEA' }
+  ];
 
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.ts-reveal'));
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('is-in'); });
-  } else {
-    var revealIO = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    reveals.forEach(function (el) { revealIO.observe(el); });
+  function fit() {
+    var r = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(r.width * DPR)), h = Math.max(1, Math.round(r.height * DPR));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    W = canvas.width; H = canvas.height;
+    narrow = W / DPR < 720;
+    f = H * (narrow ? 0.62 : 0.78);
+    cx = W * (narrow ? 0.5 : 0.66);
+    hz = H * (narrow ? 0.34 : 0.4);
+  }
+  function px(x, z) { return cx + (x * f) / z; }
+
+  function draw(t) {
+    var lift = clamp(window.scrollY / Math.max(1, band.offsetHeight), 0, 1);
+    var camH = CAM_H + lift * 0.35;
+    function py(h, z) { return hz + ((camH - h) * f) / z; }
+    var zOff = t * SPEED;
+    var mono = Math.round(10 * DPR) + 'px ' + MONO;
+    var Z_IN = 5.8, Z_OUT = 1.0, span = Z_IN - Z_OUT;   // consignments travel the middle distance
+    function posZ(r) { var u = ((t * Math.abs(r.sp) / span + r.ph) % 1 + 1) % 1; return r.sp > 0 ? Z_IN - u * span : Z_OUT + u * span; }
+    var placed = [];   // label boxes already drawn, to avoid overlaps
+    var live = ROUTES.map(function (r) { return { r: r, z: posZ(r) }; });
+
+    // sky and ground
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#e3ecea');
+    g.addColorStop(hz / H, '#f4f7f6');
+    g.addColorStop(Math.min(1, hz / H + 0.002), GROUND);
+    g.addColorStop(1, GROUND);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = rgba(TXT, 0.12);
+    ctx.lineWidth = DPR;
+    ctx.beginPath(); ctx.moveTo(0, hz + 0.5); ctx.lineTo(W, hz + 0.5); ctx.stroke();
+
+    // the network: faint relay nodes above the land, linked to their neighbours
+    var nodes = [];
+    for (var k = Math.floor(zOff / 0.6); k < (zOff + Z_FAR) / 0.6; k++) {
+      for (var q = 0; q < 2; q++) {
+        var id = k * 2 + q, zn = k * 0.6 + rand(id) * 0.6 - zOff;
+        if (zn < 2.2 || zn > Z_FAR) continue;
+        var xn = (rand(id + 91) * 2 - 1) * 1.1 * zn * 0.42 + 0.3, an = 0.95 + rand(id + 47) * 0.4;
+        nodes.push({ x: px(xn, zn), y: py(an, zn), z: zn, gx: xn, gz: zn });
+      }
+    }
+    ctx.lineWidth = DPR;
+    for (var a = 0; a < nodes.length; a++) for (var b = a + 1; b < nodes.length; b++) {
+      var dx = nodes[a].gx - nodes[b].gx, dz = nodes[a].gz - nodes[b].gz, dist = Math.sqrt(dx * dx + dz * dz);
+      if (dist > 1.05) continue;
+      var fd = (1 - dist / 1.05) * clamp(1.6 - (nodes[a].z + nodes[b].z) / 2 / Z_FAR * 1.6, 0, 1);
+      ctx.strokeStyle = rgba(ACC, 0.16 * fd);
+      ctx.beginPath(); ctx.moveTo(nodes[a].x, nodes[a].y); ctx.lineTo(nodes[b].x, nodes[b].y); ctx.stroke();
+    }
+    nodes.forEach(function (nd) {
+      var al = clamp(1.4 - nd.z / Z_FAR * 1.4, 0, 1), s = Math.max(2, 4 * DPR / Math.sqrt(nd.z));
+      ctx.fillStyle = rgba(ACC, 0.45 * al);
+      ctx.fillRect(nd.x - s / 2, nd.y - s / 2, s, s);
+    });
+
+    // terrain rows, back to front, with the routes and checkpoints
+    var first = Math.ceil((zOff + Z_FAR) / DZ), lastRow = Math.ceil((zOff + Z_NEAR) / DZ), prevZ = null;
+    var steps = narrow ? 70 : 120;
+    for (var r = first; r >= lastRow; r--) {
+      var zw = r * DZ, z = zw - zOff;
+      var x0 = (-cx - 20 * DPR) * z / f, x1 = (W - cx + 20 * DPR) * z / f, pts = [];
+      for (var s2 = 0; s2 <= steps; s2++) {
+        var xw = x0 + (x1 - x0) * s2 / steps;
+        pts.push(px(xw, z), py(height(xw, zw, t), z), xw > coast(zw) ? 1 : 0);
+      }
+      ctx.fillStyle = GROUND;
+      ctx.beginPath(); ctx.moveTo(pts[0], H);
+      for (var p = 0; p < pts.length; p += 3) ctx.lineTo(pts[p], pts[p + 1]);
+      ctx.lineTo(pts[pts.length - 3], H); ctx.closePath(); ctx.fill();
+
+      var depth = (z - Z_NEAR) / (Z_FAR - Z_NEAR);
+      var al = Math.pow(1 - depth, 1.3) * 0.62 + 0.05;
+      if (z > Z_FAR - 0.8) al *= (Z_FAR - z) / 0.8;
+      ctx.lineWidth = DPR * (depth < 0.25 ? 1.2 : 1);
+      var p2 = 0;
+      while (p2 < pts.length - 3) {
+        var sea = pts[p2 + 2];
+        ctx.strokeStyle = sea ? rgba(SEA, al * 0.6) : rgba(LAND, al * 0.5);
+        ctx.beginPath(); ctx.moveTo(pts[p2], pts[p2 + 1]);
+        while (p2 < pts.length - 3 && pts[p2 + 2] === sea) { p2 += 3; ctx.lineTo(pts[p2], pts[p2 + 1]); }
+        ctx.stroke();
+      }
+
+      if (prevZ !== null) {
+        var za = z, zb = z - DZ;
+        seg(coast, function () { return 0.004; }, za, zb, rgba(SEA, al * 1.1), [4 * DPR, 5 * DPR], 1);
+        seg(lane, function () { return 0.004; }, za, zb, rgba(ACC, 0.08 + al * 0.6), [2 * DPR, 6 * DPR], 1.2);
+        seg(road, function (xx, zz) { return height(xx, zz + zOff, t) + 0.006; }, za, zb, rgba(ACC, Math.min(0.9, 0.15 + al * 1.5)), null, 1.6);
+        // checkpoints along the road: logged (lit) while a consignment passes
+        var k0 = Math.ceil((zb + zOff) / CHECK_EVERY), k1 = Math.floor((za + zOff) / CHECK_EVERY);
+        for (var kk = k0; kk <= k1; kk++) {
+          var zp = kk * CHECK_EVERY - zOff;
+          if (zp < Z_NEAR + 0.05) continue;
+          var xb = road(kk * CHECK_EVERY), hb = height(xb, kk * CHECK_EVERY, t);
+          var sx = px(xb, zp), sy = py(hb, zp), size = Math.max(2 * DPR, 7 * DPR / zp);
+          var pal = clamp(1.4 - zp / Z_FAR * 1.4, 0, 1), lit = 0;
+          live.forEach(function (c) { if (c.r.lane === road) lit = Math.max(lit, 1 - Math.abs(c.z - zp) / 0.25); });
+          lit = clamp(lit, 0, 1);
+          ctx.lineWidth = DPR;
+          ctx.strokeStyle = rgba(lit > 0 ? ACC : TXT, (0.55 + 0.4 * lit) * pal);
+          ctx.strokeRect(sx - size / 2, sy - size / 2, size, size);
+          if (lit > 0) { ctx.fillStyle = rgba(ACC, 0.7 * lit * pal); ctx.fillRect(sx - size / 2, sy - size / 2, size, size); }
+          if (kk % 4 === 0 && zp < 4.2 && !narrow) {
+            var lh = 22 * DPR / Math.sqrt(zp);
+            ctx.strokeStyle = rgba(TXT, 0.28 * pal);
+            ctx.beginPath(); ctx.moveTo(sx, sy - size / 2); ctx.lineTo(sx, sy - lh); ctx.lineTo(sx - 10 * DPR, sy - lh); ctx.stroke();
+            ctx.fillStyle = rgba(lit > 0.2 ? ACC : TXT, 0.55 * pal);
+            ctx.font = mono;
+            ctx.textAlign = 'right';
+            ctx.fillText('CP ' + ('0' + ((kk / 4) % 90 + 10)).slice(-2) + (lit > 0.2 ? '  LOGGED' : ''), sx - 14 * DPR, sy - lh + 3.5 * DPR);
+            ctx.textAlign = 'left';
+          }
+        }
+      }
+      prevZ = z;
+    }
+
+    // tracked consignments on road and sea: diamond, trail, label
+    live.forEach(function (c, n) {
+      var r = c.r, zt = c.z;
+      if (zt < Z_OUT || zt > Z_IN) return;
+      var dir = r.sp > 0 ? 1 : -1, head = null;
+      for (var u = 0; u <= 16; u++) {
+        var zz = zt + dir * 0.7 * (1 - u / 16);
+        if (zz < Z_NEAR || zz > Z_FAR) continue;
+        var xx = r.lane(zz + zOff), yy = r.lane === road ? height(xx, zz + zOff, t) + 0.01 : 0.01;
+        var hx = px(xx, zz), hy = py(yy, zz);
+        if (head) { ctx.strokeStyle = rgba(TXT, 0.4 * u / 16); ctx.lineWidth = DPR; ctx.beginPath(); ctx.moveTo(head[0], head[1]); ctx.lineTo(hx, hy); ctx.stroke(); }
+        head = [hx, hy];
+      }
+      if (!head) return;
+      var edge = clamp(Math.min((zt - Z_OUT) / 0.6, (Z_IN - zt) / 0.6), 0, 1);
+      diamond(head[0], head[1], Math.max(4 * DPR, 11 * DPR / Math.sqrt(zt)), edge);
+      if (!narrow && zt < 5 && edge > 0.3) label(head[0], head[1], zt, r.id, r.st, edge);
+    });
+
+    // tracked by air: the prototype's flight paths
+    for (var tr = 0; tr < 2; tr++) {
+      var period = 40 + tr * 11, ph = ((t + tr * 19.3) % period) / period, prev = null;
+      var path = function (sp) { return [-1.4 + tr * 0.9 + sp * (2.6 - tr * 0.8), Z_FAR - 0.6 - sp * (Z_FAR - 2.2) + tr * 0.4, 0.95 + tr * 0.18 + 0.08 * Math.sin(sp * 6)]; };
+      for (var u2 = 0; u2 <= 24; u2++) {
+        var spp = ph - 0.22 + 0.22 * u2 / 24;
+        if (spp < 0) continue;
+        var rp = path(spp), hx2 = px(rp[0], rp[1]), hy2 = py(rp[2], rp[1]);
+        if (prev) { ctx.strokeStyle = rgba(TXT, 0.4 * u2 / 24); ctx.lineWidth = DPR; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(hx2, hy2); ctx.stroke(); }
+        prev = [hx2, hy2, rp[1]];
+      }
+      if (prev && ph > 0.02 && ph < 0.98) {
+        var ed = Math.min(ph / 0.06, (1 - ph) / 0.06, 1);
+        diamond(prev[0], prev[1], Math.max(3 * DPR, 9 * DPR / Math.sqrt(prev[2])), ed);
+        if (!narrow && tr === 0) label(prev[0], prev[1], prev[2], 'CN-0931', 'AIR', ed);
+      }
+    }
+
+    function diamond(x, y, s, a) {
+      ctx.lineWidth = DPR * 1.2;
+      ctx.strokeStyle = rgba(ACC, 0.95 * a);
+      ctx.fillStyle = rgba([255, 255, 255], 0.9 * a);
+      ctx.beginPath(); ctx.moveTo(x, y - s / 2); ctx.lineTo(x + s / 2, y); ctx.lineTo(x, y + s / 2); ctx.lineTo(x - s / 2, y); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+    function label(x, y, z, id, st, a) {
+      var lh = 30 * DPR / Math.sqrt(z), lx = x + 8 * DPR, ly = y - lh;
+      var box = [lx, ly - 10 * DPR, lx + 110 * DPR, ly + 20 * DPR];
+      for (var i = 0; i < placed.length; i++) {
+        var o = placed[i];
+        if (box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]) return;
+      }
+      placed.push(box);
+      ctx.strokeStyle = rgba(TXT, 0.3 * a);
+      ctx.lineWidth = DPR;
+      ctx.beginPath(); ctx.moveTo(x + 3 * DPR, y - 3 * DPR); ctx.lineTo(lx, ly); ctx.lineTo(lx + 12 * DPR, ly); ctx.stroke();
+      ctx.font = mono;
+      ctx.fillStyle = rgba(TXT, 0.85 * a);
+      ctx.fillText(id, lx + 16 * DPR, ly + 3.5 * DPR);
+      ctx.fillStyle = rgba(ACC, 0.9 * a);
+      ctx.fillText(st, lx + 16 * DPR, ly + 16 * DPR);
+    }
+    function seg(xf, hf, za, zb, color, dash, weight) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = DPR * (weight || 1.2);
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath();
+      var started = false;
+      for (var i = 0; i <= 3; i++) {
+        var zz = za + (zb - za) * i / 3;
+        if (zz < Z_NEAR) break;
+        var xx = xf(zz + zOff), yy = py(hf(xx, zz), zz), sx2 = px(xx, zz);
+        if (started) ctx.lineTo(sx2, yy); else { ctx.moveTo(sx2, yy); started = true; }
+      }
+      ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    }
   }
 
-  /* ========== HOME ========== */
+  fit();
+  if (reduceMotion) {
+    draw(T0);
+    window.addEventListener('resize', function () { fit(); draw(T0); });
+    window.addEventListener('scroll', function () { draw(T0); }, { passive: true });
+    return;
+  }
+  window.addEventListener('resize', fit);
+  var visible = false, raf = 0, last = 0, start = null;
+  function tick(now) {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    raf = requestAnimationFrame(tick);
+    if (now - last < FRAME_MS) return;
+    last = now;
+    if (start === null) start = now - T0 * 1000;
+    draw((now - start) / 1000);
+  }
+  function go() { if (!raf) raf = requestAnimationFrame(tick); }
+  if (typeof window.IntersectionObserver === 'function') {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) go(); }).observe(canvas);
+  } else { visible = true; go(); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && visible) go(); });
+  draw(T0);
+})();
 
-  /* Hero */
+/* ========== EMPLOYEE ACCESS ========== */
+(function () {
+  'use strict';
+  var login = document.getElementById('rp-login');
+  if (!login) return;
+  try { login.focus({ preventScroll: true }); } catch (e) { login.focus(); }
+})();
 
-  var heroCanvas = document.querySelector('.ts-hero__canvas');
-  if (heroCanvas && heroCanvas.getContext) {
-    var hc = heroCanvas.getContext('2d');
-    var hero = document.querySelector('.ts-hero');
-    var Z_NEAR = 0.55, Z_FAR = 7.2, DZ = 0.13, CAM_H = 0.5;
-    var SPEED = 0.05;
-    var t0 = 1.9;
+/* ========== RECORDS PROCESSING ========== */
+(function () {
+  'use strict';
 
-    var W, H, f, cx, hz;
-    function route(tr, sp) {
-      return [-1.4 + tr * 0.9 + sp * (2.6 - tr * 0.8),
-              Z_FAR - 0.6 - sp * (Z_FAR - 2.2) + tr * 0.4,
-              0.95 + tr * 0.18 + 0.08 * Math.sin(sp * 6)];
-    }
-    function layout() {
-      fit(heroCanvas);
-      W = heroCanvas.width; H = heroCanvas.height;
-      var narrowView = W / DPR < 720;
-      f = H * (narrowView ? 0.62 : 0.78);
-      cx = W * (narrowView ? 0.5 : 0.64);
-      hz = H * (narrowView ? 0.36 : 0.4);
-    }
-    function px(x, z) { return cx + (x * f) / z; }
-    function py(h, z, camH) { return hz + ((camH - h) * f) / z; }
+  var index = document.getElementById('rp-index');
+  var viewer = document.getElementById('rp-viewer');
+  if (!index || !viewer) return;
 
-    function drawHero(t) {
-      var lift = clamp(window.scrollY / Math.max(1, hero.offsetHeight), 0, 1);
-      var camH = CAM_H + lift * 0.35;
-      var zOff = t * SPEED;
-      var mono = Math.round(10 * DPR) + 'px ' + MONO;
+  document.documentElement.classList.add('rp-js');
 
-      // sky and ground
-      var g = hc.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#05070b');
-      g.addColorStop(hz / H, '#0d121c');
-      g.addColorStop(Math.min(1, hz / H + 0.002), '#070a10');
-      g.addColorStop(1, '#06080c');
-      hc.fillStyle = g;
-      hc.fillRect(0, 0, W, H);
+  var docs = Array.prototype.slice.call(document.querySelectorAll('.rp-doc'));
+  /* Each record keeps its address (#cabinet …) but loses its id once the
+     script runs, so the browser never scrolls to it on its own (it would land
+     past the application header); without JavaScript the ids stay as anchors. */
+  var keys = docs.map(function (d) { var k = d.id; d.setAttribute('data-record', k); d.removeAttribute('id'); return k; });
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rp-link'));
+  var here = document.getElementById('rp-viewer-title');
+  var counts = Array.prototype.slice.call(viewer.querySelectorAll('[data-count]'));
+  var prevs = Array.prototype.slice.call(viewer.querySelectorAll('[data-action="prev"]'));
+  var nexts = Array.prototype.slice.call(viewer.querySelectorAll('[data-action="next"]'));
+  var baseTitle = document.title;
+  var openedHere = false;     // opened from the index in this visit: closing goes Back
+  var returnTo = -1;          // index entry to focus once the index is showing again
 
-      // horizon line
-      hc.strokeStyle = rgba(TXT, 0.12);
-      hc.lineWidth = DPR;
-      hc.beginPath(); hc.moveTo(0, hz + 0.5); hc.lineTo(W, hz + 0.5); hc.stroke();
+  function current() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    for (var i = 0; i < docs.length; i++) if (keys[i] === id) return i;
+    return -1;
+  }
 
-      var nodes = [];
-      for (var k = Math.floor(zOff / 0.6); k < (zOff + Z_FAR) / 0.6; k++) {
-        for (var q = 0; q < 2; q++) {
-          var id = k * 2 + q;
-          var zn = k * 0.6 + rand(id) * 0.6 - zOff;
-          if (zn < 2.2 || zn > Z_FAR) continue;
-          var xn = (rand(id + 91) * 2 - 1) * 1.1 * zn * 0.42 + 0.3;
-          var an = 0.95 + rand(id + 47) * 0.4;
-          nodes.push({ x: px(xn, zn), y: py(an, zn, camH), z: zn, gx: xn, gz: zn, id: id });
-        }
+  function render(focus) {
+    var i = current();
+    var reading = i !== -1;
+
+    index.hidden = reading;
+    viewer.hidden = !reading;
+    document.body.classList.toggle('rp-is-reading', reading);   // compact header while reading
+    docs.forEach(function (d, n) { d.hidden = n !== i; });
+
+    if (reading) {
+      var title = docs[i].getAttribute('data-title');
+      here.textContent = title;
+      counts.forEach(function (c) { c.textContent = 'Document ' + (i + 1) + ' of ' + docs.length; });
+      prevs.forEach(function (b) { b.disabled = i === 0; });
+      nexts.forEach(function (b) { b.disabled = i === docs.length - 1; });
+      document.title = title + ' | Records Processing | Tessera Systems';
+      if (focus) {
+        window.scrollTo(0, 0);
+        try { here.focus({ preventScroll: true }); } catch (e) { here.focus(); }
       }
-      hc.lineWidth = DPR;
-      for (var a = 0; a < nodes.length; a++) {
-        for (var b = a + 1; b < nodes.length; b++) {
-          var dx = nodes[a].gx - nodes[b].gx, dzz = nodes[a].gz - nodes[b].gz;
-          var dist = Math.sqrt(dx * dx + dzz * dzz);
-          if (dist > 1.05) continue;
-          var fade = (1 - dist / 1.05) * clamp(1.6 - (nodes[a].z + nodes[b].z) / 2 / Z_FAR * 1.6, 0, 1);
-          hc.strokeStyle = rgba(ACC, 0.32 * fade);
-          hc.beginPath(); hc.moveTo(nodes[a].x, nodes[a].y); hc.lineTo(nodes[b].x, nodes[b].y); hc.stroke();
-        }
-      }
-      nodes.forEach(function (nd) {
-        var al = clamp(1.4 - nd.z / Z_FAR * 1.4, 0, 1);
-        var s = Math.max(2, 5 * DPR / Math.sqrt(nd.z));
-        hc.fillStyle = rgba(ACC, 0.85 * al);
-        hc.fillRect(nd.x - s / 2, nd.y - s / 2, s, s);
-        if (rand(nd.id + 13) > 0.8 && nd.z > 3) {
-          hc.strokeStyle = rgba(ACC, 0.22 * al);
-          hc.setLineDash([2 * DPR, 4 * DPR]);
-          hc.beginPath(); hc.moveTo(nd.x, nd.y); hc.lineTo(nd.x, py(height(nd.gx, nd.gz + zOff, t), nd.z, camH)); hc.stroke();
-          hc.setLineDash([]);
-        }
-      });
-
-      var first = Math.ceil((zOff + Z_FAR) / DZ), lastRow = Math.ceil((zOff + Z_NEAR) / DZ);
-      var postEvery = POST_EVERY, prevZ = null;
-      for (var r = first; r >= lastRow; r--) {
-        var zw = r * DZ, z = zw - zOff;
-        var x0 = (-cx - 20 * DPR) * z / f, x1 = (W - cx + 20 * DPR) * z / f;
-        var steps = W / DPR < 720 ? 70 : 120;
-        var pts = [];
-        for (var s2 = 0; s2 <= steps; s2++) {
-          var xw = x0 + (x1 - x0) * s2 / steps;
-          var hh = height(xw, zw, t);
-          pts.push(px(xw, z), py(hh, z, camH), xw > coast(zw) ? 1 : 0);
-        }
-        // occlude
-        hc.fillStyle = '#06080c';
-        hc.beginPath();
-        hc.moveTo(pts[0], H);
-        for (var p = 0; p < pts.length; p += 3) hc.lineTo(pts[p], pts[p + 1]);
-        hc.lineTo(pts[pts.length - 3], H);
-        hc.closePath();
-        hc.fill();
-
-        var depth = (z - Z_NEAR) / (Z_FAR - Z_NEAR);
-        var al = Math.pow(1 - depth, 1.3) * 0.62 + 0.05;
-        if (z > Z_FAR - 0.8) al *= (Z_FAR - z) / 0.8;
-        hc.lineWidth = DPR * (depth < 0.25 ? 1.2 : 1);
-        var p2 = 0;
-        while (p2 < pts.length - 3) {
-          var sea = pts[p2 + 2];
-          hc.strokeStyle = sea ? rgba(SEA, al * 0.75) : rgba(LAND, al * 0.55);
-          hc.beginPath();
-          hc.moveTo(pts[p2], pts[p2 + 1]);
-          while (p2 < pts.length - 3 && pts[p2 + 2] === sea) { p2 += 3; hc.lineTo(pts[p2], pts[p2 + 1]); }
-          hc.stroke();
-        }
-
-        if (prevZ !== null) {
-          var za = z, zb = z - DZ;
-          seg(function (zz) { return coast(zz + zOff) + 0.5; }, function () { return 0.004; }, za, zb, rgba(SEA, al * 1.2), [4 * DPR, 5 * DPR]);
-          // the boundary on land
-          seg(function (zz) { return border(zz + zOff); }, function (xx, zz) { return height(xx, zz + zOff, t) + 0.006; }, za, zb, rgba(TXT, Math.min(0.95, 0.2 + al * 2)), null, 1.7);
-          var k0 = Math.ceil((zb + zOff) / postEvery), k1 = Math.floor((za + zOff) / postEvery);
-          for (var kk = k0; kk <= k1; kk++) {
-            var zp = kk * postEvery - zOff;
-            if (zp < Z_NEAR + 0.05) continue;
-            var xb = border(kk * postEvery), hb = height(xb, kk * postEvery, t);
-            var sx = px(xb, zp), sy = py(hb, zp, camH);
-            var size = Math.max(2 * DPR, 7 * DPR / zp);
-            var pal = clamp(1.4 - zp / Z_FAR * 1.4, 0, 1);
-            hc.strokeStyle = rgba(TXT, 0.8 * pal);
-            hc.lineWidth = DPR;
-            hc.strokeRect(sx - size / 2, sy - size / 2, size, size);
-            if (kk % 4 === 0 && zp < 4.2 && W / DPR >= 720) {
-              var lh = 26 * DPR / Math.sqrt(zp);
-              hc.strokeStyle = rgba(TXT, 0.35 * pal);
-              hc.beginPath(); hc.moveTo(sx, sy - size / 2); hc.lineTo(sx, sy - lh); hc.lineTo(sx + 10 * DPR, sy - lh); hc.stroke();
-              hc.fillStyle = rgba(TXT, 0.62 * pal);
-              hc.font = mono;
-              hc.fillText(postLabel(kk), sx + 14 * DPR, sy - lh + 3.5 * DPR);
-            }
-          }
-        }
-        prevZ = z;
-      }
-
-      for (var tr = 0; tr < 3; tr++) {
-        var period = 38 + tr * 9;
-        var ph = ((t + tr * 17.3) % period) / period;
-        var trail = 0.22;
-        hc.lineWidth = DPR;
-        var head = null;
-        for (var u = 0; u <= 24; u++) {
-          var sp = ph - trail + trail * u / 24;
-          if (sp < 0) continue;
-          var rp = route(tr, sp);
-          var az = rp[1];
-          var hx = px(rp[0], az), hy = py(rp[2], az, camH);
-          if (head) {
-            hc.strokeStyle = rgba(TXT, 0.4 * u / 24);
-            hc.beginPath(); hc.moveTo(head[0], head[1]); hc.lineTo(hx, hy); hc.stroke();
-          }
-          head = [hx, hy, az];
-        }
-        if (head && ph > 0.02 && ph < 0.98) {
-          var hs = Math.max(3 * DPR, 9 * DPR / Math.sqrt(head[2]));
-          var edge = Math.min(ph / 0.06, (1 - ph) / 0.06, 1);
-          hc.strokeStyle = rgba(TXT, 0.9 * edge);
-          hc.beginPath();
-          hc.moveTo(head[0], head[1] - hs / 2); hc.lineTo(head[0] + hs / 2, head[1]);
-          hc.lineTo(head[0], head[1] + hs / 2); hc.lineTo(head[0] - hs / 2, head[1]); hc.closePath();
-          hc.stroke();
-        }
-      }
-
-      function seg(xf, hf, za, zb, color, dash, weight) {
-        var n2 = 3, prev = null;
-        hc.strokeStyle = color;
-        hc.lineWidth = DPR * (weight || 1.2);
-        if (dash) hc.setLineDash(dash);
-        hc.beginPath();
-        for (var i2 = 0; i2 <= n2; i2++) {
-          var zz = za + (zb - za) * i2 / n2;
-          if (zz < Z_NEAR) break;
-          var xx = xf(zz), yy = py(hf(xx, zz), zz, camH), sxx = px(xx, zz);
-          if (prev) hc.lineTo(sxx, yy); else hc.moveTo(sxx, yy);
-          prev = true;
-        }
-        hc.stroke();
-        if (dash) hc.setLineDash([]);
-      }
-    }
-
-    layout();
-    var heroStart = null;
-    if (reduceMotion) {
-      drawHero(t0);
-      window.addEventListener('resize', function () { layout(); drawHero(t0); });
-      window.addEventListener('scroll', function () { drawHero(t0); }, { passive: true });
     } else {
-      window.addEventListener('resize', layout);
-      loop(heroCanvas, function (now) {
-        if (heroStart === null) heroStart = now - t0;
-        drawHero(now - heroStart);
-      });
+      document.title = baseTitle;
+      if (returnTo !== -1 && links[returnTo]) {
+        var a = links[returnTo];
+        returnTo = -1;
+        a.focus();
+        if (a.scrollIntoView) a.scrollIntoView({ block: 'center' });
+      }
     }
   }
 
-  /* ========== INNER PAGES ========== */
-
-  function pageY(el) { return el.getBoundingClientRect().top + window.scrollY; }
-
-  function framePage(canvas, md) {
-    var barTop = document.documentElement.classList.contains('has-browser-frame')
-      ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--browser-bar-h')) || 0) : 0;
-    var VH = window.innerHeight - barTop;
-    var PW = document.documentElement.clientWidth;
-    var PH = document.documentElement.scrollHeight;
-    canvas.width = Math.round(PW * md); canvas.height = Math.round(VH * md);
-    canvas.style.top = barTop + 'px'; canvas.style.width = PW + 'px'; canvas.style.height = VH + 'px';
-    return { barTop: barTop, VH: VH, PW: PW, PH: PH };
-  }
-
-  function gutterX(grid, PW, ratio) {
-    var two = grid && getComputedStyle(grid).gridTemplateColumns.split(' ').length > 1;
-    if (!two) return { x: PW * ratio, twoCols: false };
-    var l = grid.children[0].getBoundingClientRect(), r = grid.children[1].getBoundingClientRect();
-    return { x: (l.right + r.left) / 2, twoCols: true };
-  }
-
-  function drivePage(build, draw, still, animate) {
-    var start = null, lastT = still, queued = false;
-    function redraw() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () { queued = false; draw(lastT); });
-    }
-    function rebuild() { build(); redraw(); }
-    rebuild();
-    window.addEventListener('scroll', redraw, { passive: true });
-    window.addEventListener('resize', rebuild);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
-    window.addEventListener('load', rebuild);
-    if ('ResizeObserver' in window) {
-      var lastH = 0;
-      new ResizeObserver(function () {
-        var h = document.documentElement.scrollHeight;
-        if (Math.abs(h - lastH) > 2) { lastH = h; rebuild(); }
-      }).observe(document.body);
-    }
-    if (animate && !reduceMotion) {
-      var lastFrame = 0;
-      (function tick(now) {
-        requestAnimationFrame(tick);
-        if (document.hidden || now - lastFrame < 66) return;
-        lastFrame = now;
-        if (start === null) start = now / 1000 - still;
-        lastT = now / 1000 - start;
-        draw(lastT);
-      })(0);
+  function close() {
+    var i = current();
+    if (i === -1) return;
+    returnTo = i;
+    if (openedHere) {
+      openedHere = false;
+      history.back();
+    } else {
+      history.pushState(null, '', location.pathname + location.search);
+      render(false);
     }
   }
 
-  /* ========== BORDER SECURITY ========== */
-
-  var bg = document.querySelector('.ts-mapbg');
-  if (bg && bg.getContext) {
-    var bc = bg.getContext('2d');
-    var layer = document.createElement('canvas');
-    var lc = layer.getContext('2d');
-    var MD = Math.min(window.devicePixelRatio || 1, 1.25);
-    var VH, PW, PH, S, AX, ZTOP, barTop = 0;
-    var sensors = [], roads = [], refs = [];
-
-    function mx(x) { return (AX + (x + 0.13) * S) * MD; }
-    function my(zw) { return (zw - ZTOP) * S * MD; }
-    function zAt(yPage) { return ZTOP + yPage / S; }
-
-    function westEast(zBase, amp, freq, phase) {
-      var pts = [], xStart = -0.13 - AX / S - 0.1, xEnd = xStart + PW / S + 0.2;
-      for (var x = xStart; x < xEnd; x += 0.02) {
-        var zw = zBase + amp * Math.sin(x * freq + phase) + amp * 0.35 * Math.sin(x * freq * 2.7);
-        pts.push([x, zw]);
-        if (x > coast(zw)) break;
-      }
-      return pts;
-    }
-    function polyline(c, pts) {
-      c.beginPath();
-      pts.forEach(function (p, i) { if (i) c.lineTo(mx(p[0]), my(p[1])); else c.moveTo(mx(p[0]), my(p[1])); });
-      c.stroke();
-    }
-    function alongZ(fx) {
-      var pts = [], z1 = zAt(PH), n = Math.ceil(PH / 6);
-      for (var i = 0; i <= n; i++) { var zw = ZTOP + (z1 - ZTOP) * i / n; pts.push([fx(zw), zw]); }
-      return pts;
-    }
-    function contours(c, g, nx, ny, cell, level) {
-      function lerp(a2, b2) { return (level - a2) / (b2 - a2); }
-      c.beginPath();
-      for (var j = 0; j < ny - 1; j++) {
-        for (var i = 0; i < nx - 1; i++) {
-          var v0 = g[j * nx + i], v1 = g[j * nx + i + 1], v2 = g[(j + 1) * nx + i + 1], v3 = g[(j + 1) * nx + i];
-          var idx = (v0 > level ? 8 : 0) | (v1 > level ? 4 : 0) | (v2 > level ? 2 : 0) | (v3 > level ? 1 : 0);
-          if (idx === 0 || idx === 15) continue;
-          var x = i * cell, y = j * cell;
-          var e = [[x + cell * lerp(v0, v1), y], [x + cell, y + cell * lerp(v1, v2)],
-                   [x + cell * lerp(v3, v2), y + cell], [x, y + cell * lerp(v0, v3)]];
-          var segs = {1: [3, 2], 2: [2, 1], 3: [3, 1], 4: [0, 1], 5: [3, 0, 2, 1], 6: [0, 2], 7: [3, 0],
-                      8: [3, 0], 9: [0, 2], 10: [3, 2, 0, 1], 11: [0, 1], 12: [3, 1], 13: [1, 2], 14: [3, 2]}[idx];
-          for (var q = 0; q < segs.length; q += 2) {
-            c.moveTo(e[segs[q]][0], e[segs[q]][1]);
-            c.lineTo(e[segs[q + 1]][0], e[segs[q + 1]][1]);
-          }
-        }
-      }
-      c.stroke();
-    }
-    function buildMap() {
-      var fr = framePage(bg, MD);
-      barTop = fr.barTop; VH = fr.VH; PW = fr.PW; PH = fr.PH;
-
-      var gut = gutterX(document.querySelector('.ts-pg-section__grid'), PW, 0.84);
-      var twoCols = gut.twoCols;
-      AX = gut.x;
-      S = twoCols ? Math.max(280, PW / 3.4) : Math.max(160, PW / 1.6);
-      ZTOP = 1.2;
-
-      layer.width = Math.round(PW * MD); layer.height = Math.round(PH * MD);
-      var c = lc, W2 = layer.width, H2 = layer.height;
-      c.clearRect(0, 0, W2, H2);
-      c.lineJoin = 'round';
-
-      // survey grid
-      c.strokeStyle = 'rgba(233,235,241,0.05)';
-      c.lineWidth = MD;
-      c.beginPath();
-      var xs = -0.13 - AX / S, xe = xs + PW / S;
-      for (var gx = Math.ceil(xs / 0.25) * 0.25; gx < xe; gx += 0.25) { c.moveTo(mx(gx), 0); c.lineTo(mx(gx), H2); }
-      for (var gz = Math.ceil(ZTOP / 0.25) * 0.25; gz < zAt(PH); gz += 0.25) { c.moveTo(0, my(gz)); c.lineTo(W2, my(gz)); }
-      c.stroke();
-
-      // sea and depth lines
-      var shore = alongZ(coast);
-      c.fillStyle = 'rgba(95,169,198,0.06)';
-      c.beginPath();
-      shore.forEach(function (p, i) { if (i) c.lineTo(mx(p[0]), my(p[1])); else c.moveTo(mx(p[0]), my(p[1])); });
-      c.lineTo(W2, H2); c.lineTo(W2, 0); c.closePath();
-      c.fill();
-      [0.1, 0.22, 0.36].forEach(function (d, i) {
-        c.strokeStyle = rgba(SEA, 0.22 - i * 0.05);
-        c.lineWidth = MD;
-        polyline(c, alongZ(function (zw) { return coast(zw) + d; }));
-      });
-
-      // land contours
-      var cell = 7 * MD;
-      var nx = Math.ceil(W2 / cell) + 1, ny = Math.ceil(H2 / cell) + 1;
-      var g = new Float32Array(nx * ny);
-      for (var j = 0; j < ny; j++) {
-        var zw = zAt(j * cell / MD);
-        for (var i = 0; i < nx; i++) g[j * nx + i] = height(-0.13 + (i * cell / MD - AX) / S, zw, 0);
-      }
-      [0.035, 0.06, 0.085, 0.11, 0.135, 0.16, 0.185].forEach(function (lv, k) {
-        c.strokeStyle = rgba(LAND, 0.2 + k * 0.045);
-        c.lineWidth = MD;
-        contours(c, g, nx, ny, cell, lv);
-      });
-
-      roads = [];
-      var zEnd = zAt(PH);
-      for (var zr = ZTOP + 0.9, n = 0; zr < zEnd; zr += 1.15, n++) {
-        if (n % 3 === 1) {
-          c.strokeStyle = rgba(SEA, 0.55);
-          c.lineWidth = MD * 1.3;
-          c.setLineDash([]);
-          polyline(c, westEast(zr, 0.09, 2.2, n));
-        } else {
-          var road = westEast(zr, 0.06, 1.7, n * 1.3);
-          roads.push(road);
-          c.strokeStyle = 'rgba(233,235,241,0.32)';
-          c.lineWidth = MD;
-          c.setLineDash([6 * MD, 4 * MD]);
-          polyline(c, road);
-          c.setLineDash([]);
-        }
-      }
-
-      // coastline and the offshore line
-      c.strokeStyle = rgba(SEA, 0.7);
-      c.lineWidth = MD * 1.2;
-      polyline(c, shore);
-      c.strokeStyle = rgba(SEA, 0.45);
-      c.setLineDash([4 * MD, 5 * MD]);
-      polyline(c, alongZ(function (zw) { return coast(zw) + 0.5; }));
-      c.setLineDash([]);
-
-      // the border and its posts
-      c.strokeStyle = rgba(TXT, 0.75);
-      c.lineWidth = MD * 1.5;
-      polyline(c, alongZ(border));
-      function post(zp, label) {
-        var px2 = mx(border(zp)), py2 = my(zp), ps = 5 * MD;
-        c.fillStyle = '#06080c';
-        c.fillRect(px2 - ps / 2, py2 - ps / 2, ps, ps);
-        c.strokeStyle = rgba(TXT, 0.8);
-        c.lineWidth = MD;
-        c.strokeRect(px2 - ps / 2, py2 - ps / 2, ps, ps);
-        if (label) {
-          c.fillStyle = rgba(TXT, 0.7);
-          c.font = Math.round(10 * MD) + 'px ' + MONO;
-          c.textBaseline = 'bottom';
-          var lw = c.measureText(label).width;
-          var lx = px2 + 9 * MD + lw > W2 - 8 * MD ? px2 - 9 * MD - lw : px2 + 9 * MD;
-          c.fillText(label, lx, py2 - 3 * MD);
-        }
-      }
-      sensors = [];
-      refs = Array.prototype.slice.call(document.querySelectorAll('.ts-pg-ref'));
-      var refZ = refs.map(function (el) { return zAt(pageY(el) + 0.5); });
-      for (var k = Math.ceil(ZTOP / POST_EVERY); k * POST_EVERY < zEnd; k++) {
-        var near = refZ.some(function (z) { return Math.abs(z - k * POST_EVERY) < 0.15; });
-        if (!near) post(k * POST_EVERY, null);
-        if (k % 3 === 1) sensors.push({ x: border(k * POST_EVERY), zw: k * POST_EVERY, r: 0.27, c: ACC });
-      }
-      refs.forEach(function (el, i) { post(refZ[i], el.getAttribute('data-post')); });
-      // coastal sensors over the water
-      for (var zc = ZTOP + 1.6; zc < zEnd; zc += 2.6) sensors.push({ x: coast(zc) - 0.02, zw: zc, r: 0.42, c: SEA });
-      sensors.forEach(function (sn) {
-        c.beginPath();
-        c.arc(mx(sn.x), my(sn.zw), sn.r * S * MD, 0, Math.PI * 2);
-        c.fillStyle = rgba(sn.c, 0.04);
-        c.fill();
-        c.strokeStyle = rgba(sn.c, 0.22);
-        c.lineWidth = MD;
-        c.stroke();
-      });
-    }
-
-    function trackAt(i, u) {
-      if (i % 3 === 2) {
-        var zv = ZTOP + 0.4 + (i * 1.9) % Math.max(1, zAt(PH) - ZTOP - 0.8) + u * 1.2;
-        return [coast(zv) + 0.72, zv];
-      }
-      var r = roads[i % roads.length];
-      if (!r) return null;
-      var f = (i % 2 ? 1 - u : u) * (r.length - 1);
-      var a2 = r[Math.floor(f)], b2 = r[Math.min(r.length - 1, Math.floor(f) + 1)], t2 = f - Math.floor(f);
-      return [a2[0] + (b2[0] - a2[0]) * t2, a2[1] + (b2[1] - a2[1]) * t2];
-    }
-
-    function drawMap(t) {
-      var top = window.scrollY + barTop;
-      var W2 = bg.width, H2 = bg.height;
-      bc.clearRect(0, 0, W2, H2);
-      bc.drawImage(layer, 0, Math.round(top * MD), W2, H2, 0, 0, W2, H2);
-      bc.save();
-      bc.translate(0, -top * MD);
-      var y0 = top * MD - 60 * MD, y1 = top * MD + H2 + 60 * MD;
-      sensors.forEach(function (sn, i) {
-        var cy = my(sn.zw);
-        if (cy < y0 - sn.r * S * MD || cy > y1 + sn.r * S * MD) return;
-        var a = -Math.PI / 2 + 1.1 * Math.sin(t * 0.08 + i * 1.7);
-        var cx2 = mx(sn.x);
-        bc.beginPath();
-        bc.moveTo(cx2, cy);
-        bc.arc(cx2, cy, sn.r * S * MD, a - 0.3, a + 0.3);
-        bc.closePath();
-        bc.fillStyle = rgba(sn.c, 0.06);
-        bc.fill();
-      });
-      var nTracks = roads.length + Math.ceil(roads.length / 2);
-      for (var i = 0; i < nTracks; i++) {
-        var period = 70 + (i * 23) % 40;
-        var u = ((t + i * 37) % period) / period;
-        if (u > 0.6) continue;
-        var span = u / 0.6, vis = Math.sin(Math.PI * span);
-        var p = trackAt(i, span), q = trackAt(i, Math.max(0, span - 0.05));
-        if (!p || !q) continue;
-        var X = mx(p[0]), Y = my(p[1]);
-        if (Y < y0 || Y > y1) continue;
-        var col = i % 3 === 2 ? SEA : TXT;
-        bc.strokeStyle = rgba(col, 0.3 * vis);
-        bc.lineWidth = MD;
-        bc.setLineDash([2 * MD, 3 * MD]);
-        bc.beginPath(); bc.moveTo(mx(q[0]), my(q[1])); bc.lineTo(X, Y); bc.stroke();
-        bc.setLineDash([]);
-        var hs = 4 * MD;
-        bc.strokeStyle = rgba(col, 0.8 * vis);
-        bc.beginPath();
-        bc.moveTo(X, Y - hs); bc.lineTo(X + hs, Y); bc.lineTo(X, Y + hs); bc.lineTo(X - hs, Y); bc.closePath();
-        bc.stroke();
-      }
-      bc.restore();
-    }
-
-    drivePage(buildMap, drawMap, 30, true);
+  function go(i) {
+    if (i < 0 || i >= docs.length) return;
+    location.replace('#' + keys[i]);   // Previous/Next do not stack history
   }
 
-  /* ========== BRACKWATER OPERATIONS ========== */
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (current() === -1) openedHere = true;
+    });
+  });
 
-  var pb = document.querySelector('.ts-planbg');
-  if (pb && pb.getContext) {
-    var pc = pb.getContext('2d');
-    var player = document.createElement('canvas');
-    var plc = player.getContext('2d');
-    var PMD = Math.min(window.devicePixelRatio || 1, 1.25);
-    var pf = null, facility = null;
-    var CELL = 28;
+  viewer.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    var action = btn.getAttribute('data-action');
+    e.preventDefault();
+    if (action === 'close') close();
+    else if (action === 'prev') go(current() - 1);
+    else if (action === 'next') go(current() + 1);
+  });
 
-    function sectionBox(name) {
-      var el = document.querySelector('[data-plan="' + name + '"]');
-      if (!el) return null;
-      var top = pageY(el), head = el.querySelector('.ts-pg-section__head'), copy = el.querySelector('.ts-pg-copy');
-      return {
-        top: top, h: el.offsetHeight, mid: top + el.offsetHeight / 2, bottom: top + el.offsetHeight,
-        headBottom: head ? pageY(head) + head.offsetHeight : top,
-        copyBottom: copy ? pageY(copy) + copy.offsetHeight : top
-      };
-    }
+  /* Artifacts (scans and photographs) expand in place: a click or tap draws
+     the item larger above the page; another click, a click anywhere, Escape
+     or Tab returns it; arrow and Page keys pan it. Without JavaScript the
+     artifact is a link to the full-size file. */
+  var zoom = null;   // { trigger, item, overlay, img (the enlarged copy) }
 
-    function buildPlan() {
-      pf = framePage(pb, PMD);
-      var W = pf.PW, H = pf.PH, narrowMap = W < 861;
-      player.width = Math.round(W * PMD); player.height = Math.round(H * PMD);
-      var c = plc;
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.clearRect(0, 0, player.width, player.height);
-      c.setTransform(PMD, 0, 0, PMD, 0, 0);
-
-      // the grid
-      c.strokeStyle = 'rgba(233,235,241,0.05)';
-      c.lineWidth = 1;
-      c.beginPath();
-      for (var gx = 0; gx <= W; gx += CELL) { c.moveTo(gx + 0.5, 0); c.lineTo(gx + 0.5, H); }
-      for (var gy = 0; gy <= H; gy += CELL) { c.moveTo(0, gy + 0.5); c.lineTo(W, gy + 0.5); }
-      c.stroke();
-
-      var comp = sectionBox('facility'), water = sectionBox('reservoir'), town = sectionBox('town');
-      function shore(y) { return W * (narrowMap ? 0.93 : 0.9) + Math.sin(y / 340) * W * 0.025 + Math.sin(y / 97) * 6; }
-      var basin = water && { x: W * (narrowMap ? 0.42 : 0.3), y: water.mid, rx: W * (narrowMap ? 0.3 : 0.17), ry: Math.min(water.h * 0.42, 220) };
-      facility = comp && (function () {
-        var cols = narrowMap ? 3 : 5, rows = 2;
-        var x0 = Math.floor((shore(comp.mid) - (cols + 2) * CELL) / CELL) * CELL;
-        var y0 = Math.ceil((comp.copyBottom + 28) / CELL) * CELL;
-        if (y0 + rows * CELL > comp.bottom) y0 = Math.floor((comp.bottom - rows * CELL) / CELL) * CELL;
-        return { x0: x0, y0: y0, x1: x0 + cols * CELL, y1: y0 + rows * CELL };
-      })();
-      var schools = [];
-      if (town) {
-        var free = narrowMap ? [town.copyBottom, town.bottom] : [town.headBottom + CELL, town.bottom - CELL];
-        schools = (narrowMap ? [[0.93, 0.15], [0.86, 0.5], [0.93, 0.85]] : [[0.1, 0.12], [0.26, 0.5], [0.17, 0.88]]).map(function (f) {
-          var y = narrowMap ? town.top + town.h * (0.3 + f[1] * 0.6) : free[0] + (free[1] - free[0] - CELL) * f[1];
-          return [Math.floor(Math.min(W * f[0], W - CELL - 2) / CELL) * CELL, Math.floor(y / CELL) * CELL];
-        });
-      }
-
-      // the ground, one square per cell
-      for (var y = 0; y < H; y += CELL) {
-        var sx = shore(y + CELL / 2);
-        for (var x = 0; x < W; x += CELL) {
-          var cx = x + CELL / 2, cy = y + CELL / 2;
-          if (cx > sx) continue;
-          if (facility && x >= facility.x0 && x < facility.x1 && y >= facility.y0 && y < facility.y1) continue;
-          var v = fbm(x / 260 + 3.1, y / 260 + 7.7);
-          v = v * Math.min(1, (sx - cx) / 90 + 0.3);
-          if (basin) {
-            var d = Math.pow((cx - basin.x) / basin.rx, 2) + Math.pow((cy - basin.y) / basin.ry, 2);
-            if (d < 1) v = 0.472;
-            else if (d < 1.4) v = Math.max(v, 0.64 - (d - 1) * 0.35);
-          }
-          if (v < 0.46) continue;
-          var k = Math.min(1, (v - 0.46) / 0.3);
-          var size = 3 + k * (CELL - 12);
-          c.fillStyle = rgba(SEA, 0.08 + k * 0.32);
-          c.fillRect(x + (CELL - size) / 2, y + (CELL - size) / 2, size, size);
-        }
-      }
-
-      // the shoreline, as the grid's edge
-      c.strokeStyle = rgba(SEA, 0.28);
-      c.beginPath();
-      for (var yy = 0; yy <= H; yy += 8) { if (yy) c.lineTo(shore(yy), yy); else c.moveTo(shore(yy), yy); }
-      c.stroke();
-
-      // the schools: three cells, quietly outlined
-      schools.forEach(function (sc) {
-        c.strokeStyle = rgba(LAND, 0.4);
-        c.strokeRect(sc[0] + 4.5, sc[1] + 4.5, CELL - 9, CELL - 9);
-        c.fillStyle = rgba(LAND, 0.22);
-        c.fillRect(sc[0] + 10, sc[1] + 10, CELL - 20, CELL - 20);
-      });
-    }
-
-    function drawPlan(t) {
-      var top = window.scrollY + pf.barTop;
-      var W2 = pb.width, H2 = pb.height;
-      pc.setTransform(1, 0, 0, 1, 0, 0);
-      pc.clearRect(0, 0, W2, H2);
-      pc.drawImage(player, 0, Math.round(top * PMD), W2, H2, 0, 0, W2, H2);
-      if (!facility) return;
-      pc.setTransform(PMD, 0, 0, PMD, 0, -top * PMD);
-      var i = 0;
-      for (var y = facility.y0; y < facility.y1; y += CELL) {
-        for (var x = facility.x0; x < facility.x1; x += CELL, i++) {
-          var a = 0.35 + 0.2 * Math.sin(t * 0.5 + i * 0.7);
-          pc.fillStyle = rgba(ACC, a);
-          pc.fillRect(x + 6, y + 6, CELL - 12, CELL - 12);
-        }
-      }
-      pc.strokeStyle = rgba(ACC, 0.45);
-      pc.lineWidth = 1;
-      pc.strokeRect(facility.x0 + 0.5, facility.y0 + 0.5, facility.x1 - facility.x0, facility.y1 - facility.y0);
-    }
-
-    drivePage(buildPlan, drawPlan, 12, true);
+  function barHeight() {
+    var bar = document.querySelector('.browser-bar');
+    return bar ? bar.getBoundingClientRect().bottom : 0;
   }
+
+  /* Expanded size: a moderate enlargement (up to 1.5 times the size on the
+     page, never wider than the window, except scans on phones, below); the
+     whole item grows, so a
+     photograph keeps its white frame and caption. Taller than the window:
+     the expanded view scrolls. Coordinates are relative to the overlay,
+     which starts below the browser bar. */
+  var ZOOM = 1.5;
+
+  /* On narrow screens a scan opens wider than the screen (about 2.2 times,
+     never past its full-size file) and is panned inside the expanded view;
+     photographs fit the screen width. */
+  var ZOOM_SCAN_NARROW = 2.2;
+
+  function zoomRect(w0, h0, fullW, scan) {
+    var top = barHeight();
+    var m = window.innerWidth < 600 ? 10 : 28;
+    var vw = document.documentElement.clientWidth;
+    var vh = window.innerHeight - top;
+    var k = Math.max(1, Math.min(ZOOM, (vw - m * 2) / w0));
+    if (scan && vw < 720) k = Math.max(k, Math.min(ZOOM_SCAN_NARROW, (fullW || w0 * ZOOM_SCAN_NARROW) / w0));
+    var w = w0 * k, h = h0 * k;
+    return { left: Math.max(m, (vw - w) / 2), top: Math.max(m, (vh - h) / 2), width: w, height: h, offset: top };
+  }
+
+  function placeFrom(el, from, to) {
+    el.style.transform = 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ')';
+  }
+
+  function expand(trigger) {
+    var item = trigger.closest('.doc-photo') || trigger;   // photograph: whole print; scan: the page
+    var thumb = item.querySelector('img');
+    if (!thumb) return;
+    var from = item.getBoundingClientRect();
+    var to = zoomRect(from.width, from.height, +thumb.getAttribute('width'), !!trigger.closest('.doc-scan'));
+
+    var overlay = document.createElement('div');
+    overlay.className = 'doc-zoom';
+    overlay.setAttribute('aria-hidden', 'true');
+    var copy = item.cloneNode(true);
+    copy.classList.add('doc-zoom__item');
+    Array.prototype.forEach.call(copy.querySelectorAll('[data-inspect],[id]'), function (n) { n.removeAttribute('data-inspect'); n.removeAttribute('id'); });
+    if (copy.hasAttribute('data-inspect')) copy.removeAttribute('data-inspect');
+    copy.removeAttribute('href');
+    var img = copy.querySelector('img');
+    img.removeAttribute('loading');
+    img.removeAttribute('srcset');
+    img.src = thumb.currentSrc || thumb.src;
+    copy.style.left = to.left + 'px';
+    copy.style.top = to.top + 'px';
+    copy.style.width = to.width + 'px';
+    placeFrom(copy, { left: from.left, top: from.top - to.offset, width: from.width }, to);
+    var space = document.createElement('div');   // keeps a margin past the item when scrolling
+    space.style.cssText = 'position:absolute;left:0;top:0;width:' + (to.left * 2 + to.width) + 'px;height:' + (to.top * 2 + to.height) + 'px;pointer-events:none';
+    overlay.appendChild(space);
+    overlay.appendChild(copy);
+    document.body.appendChild(overlay);
+
+    var full = new Image();
+    full.onload = function () { if (zoom && zoom.img === copy) img.src = full.src; };
+    full.src = trigger.getAttribute('href');
+
+    trigger.classList.add('is-expanded');
+    trigger.setAttribute('aria-expanded', 'true');
+    zoom = { trigger: trigger, item: item, overlay: overlay, img: copy };
+    void copy.offsetWidth;   // commit the starting position before animating
+    overlay.classList.add('is-open');
+    copy.style.transform = 'none';
+  }
+
+  function collapse(instant) {
+    if (!zoom) return;
+    var z = zoom;
+    zoom = null;
+    var done = function () {
+      if (z.overlay.parentNode) z.overlay.parentNode.removeChild(z.overlay);
+      z.trigger.classList.remove('is-expanded');
+    };
+    z.trigger.setAttribute('aria-expanded', 'false');
+    var item = z.item;
+    if (instant || !document.contains(item) || !item.getClientRects().length) { done(); return; }
+    var cur = { left: parseFloat(z.img.style.left), top: parseFloat(z.img.style.top), width: parseFloat(z.img.style.width) };
+    var r = item.getBoundingClientRect();
+    placeFrom(z.img, { left: r.left + z.overlay.scrollLeft, top: r.top - barHeight() + z.overlay.scrollTop, width: r.width }, cur);
+    z.overlay.classList.remove('is-open');
+    var finished = false;
+    var end = function () { if (!finished) { finished = true; done(); } };
+    z.img.addEventListener('transitionend', end);
+    setTimeout(end, 360);
+  }
+
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest ? e.target.closest('[data-inspect]') : null;
+    if (zoom) {
+      if (trigger || e.target.closest('.doc-zoom')) e.preventDefault();
+      collapse(false);
+      return;
+    }
+    if (!trigger) return;
+    e.preventDefault();
+    expand(trigger);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!zoom) return;
+    if (e.key === 'Tab') { collapse(true); return; }
+    var step = { ArrowUp: [0, -60], ArrowDown: [0, 60], ArrowLeft: [-60, 0], ArrowRight: [60, 0], PageUp: [0, -400], PageDown: [0, 400] }[e.key];
+    if (step) { e.preventDefault(); zoom.overlay.scrollBy(step[0], step[1]); }   // keyboard panning
+  });
+  window.addEventListener('resize', function () { collapse(true); });
+  window.addEventListener('hashchange', function () { collapse(true); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-inspect]'), function (a) {
+    a.setAttribute('aria-expanded', 'false');
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || current() === -1) return;
+    if (zoom) { e.preventDefault(); collapse(false); return; }   // Escape returns an expanded artifact first
+    if (document.activeElement && document.activeElement.closest('.browser-bar')) return;
+    e.preventDefault();
+    close();
+  });
+
+  window.addEventListener('hashchange', function () {
+    if (current() === -1) openedHere = false;
+    render(true);
+  });
+  window.addEventListener('popstate', function () { render(false); });
+
+  render(current() !== -1);
 })();

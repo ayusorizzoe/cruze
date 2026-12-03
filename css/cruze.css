@@ -328,7 +328,7 @@ html:where(.cruze),
 
 .results-item a:hover .browser-results__name { text-decoration: underline; }
 .results-item a.is-visited .browser-results__name { color: #681da8; }
-.results-item a:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
+.results-item a:focus-visible { outline: 2px solid #1a73e8 !important; outline-offset: 2px !important; }
 
 .results-item .browser-results__address { font-size: 13px; color: #5f6368; }
 .results-item .browser-results__desc { margin-top: 4px; font-size: 14px; color: #4d5156; }
@@ -371,6 +371,38 @@ html.has-browser-frame body {
 .browser-bar *::after {
   box-sizing: border-box;
 }
+
+/* The bar is the browser, not part of the site it frames. Every site page
+   holds the bar inside its own body, so the site's link colours, focus rings,
+   selection colour and type settings would otherwise reach it. These rules
+   keep it identical on every site (and win over any site rule). */
+.browser-bar {
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+}
+.browser-bar a,
+.browser-bar a:link,
+.browser-bar a:visited,
+.browser-bar a:hover {
+  color: #202124 !important;
+  text-decoration: none !important;
+}
+.browser-bar .browser-input,
+.browser-bar .browser-input:focus,
+.browser-bar .browser-input:focus-visible {
+  outline: none !important;
+  line-height: normal;
+}
+.browser-bar ::selection {
+  background: Highlight !important;
+  color: HighlightText !important;
+}
+.browser-bar a:focus:not(:focus-visible) { outline: none !important; }
 
 /* Logo */
 .browser-home {
@@ -416,8 +448,8 @@ html.has-browser-frame body {
 }
 
 .browser-bar .browser-home:focus-visible {
-  outline: 2px solid #1a73e8;
-  outline-offset: 2px;
+  outline: 2px solid #1a73e8 !important;
+  outline-offset: 2px !important;
 }
 
 @keyframes cruze-glitch {

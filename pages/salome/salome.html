@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Salome</title>
+  <link rel="icon" href="../../media/sl-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../media/sl-favicon-16.png" type="image/png" sizes="16x16">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/salome.css">
   <link rel="stylesheet" href="../../css/cruze.css">
 </head>
-<body class="sl-site">
+<body class="sl-site sl-home">
 
   <a class="sl-skip" href="#sl-main">Skip to main content</a>
 
@@ -26,121 +28,138 @@
 
   <main id="sl-main">
 
-    <!-- Introduction -->
-    <section class="sl-opening" aria-labelledby="sl-title">
-      <h1 id="sl-title" class="sl-wordmark">SALOME</h1>
+    <section class="sl-hero" aria-labelledby="sl-title">
+      <div class="sl-hero__text">
+        <h1 id="sl-title" class="sl-wordmark"><img class="sl-wordmark__img" src="../../media/sl-logotype.png" width="1560" height="389" alt="Salome"></h1>
+        <p class="sl-hero__lead">Salome is an independent artist-run space in Brackwater. We’ve been putting on exhibitions, making noise and finding increasingly questionable uses for this building since 2017.</p>
+        <p class="sl-hero__line">Most of what happens here is open to the public. Some of it probably shouldn’t be.</p>
+      </div>
+      <figure class="sl-hero__photo sl-photo" data-asset="SAL-C01"><img src="../../media/sl-collective.jpeg" width="1441" height="913" alt="Six people on a street at night outside a storefront with a Salome sign, carrying a red sofa; one sits on it, one wears a black and red animal head." loading="eager" decoding="async" fetchpriority="high"></figure>
+    </section>
 
-      <div class="sl-intro">
-        <nav class="sl-nav" aria-label="Salome">
-          <a class="sl-nav__link" href="salomeRoom.html">the room <span aria-hidden="true">↗</span></a>
-        </nav>
+    <section class="sl-next" aria-labelledby="sl-next-title">
+      <h2 class="sl-label" id="sl-next-title">upcoming events</h2>
+      <ul class="sl-events">
+        <li class="sl-event">
+          <p class="sl-event__when">DEC 05 / Brackwater tables</p>
+          <p>prints, clothes, objects, publications and things we couldn’t figure out how to categorize. bring a table if you have one. no participation fee.</p>
+          <p class="sl-event__time">12–5 pm</p>
+        </li>
+        <li class="sl-event">
+          <p class="sl-event__when">DEC 11 / unfinished business</p>
+          <p>bring something you’ve been working on. it doesn’t have to be good and it definitely doesn’t have to be finished. we’ll have a projector, speakers and something to drink.</p>
+          <p class="sl-event__time">7 pm onwards</p>
+        </li>
+        <li class="sl-event sl-event--loud">
+          <p class="sl-event__when">DEC 18 / end-of-year party</p>
+          <p>no exhibition. no performances. <span class="sl-shout">nobody is allowed to make an artist statement.</span></p>
+          <p>bring food, bring friends.</p>
+          <p class="sl-event__time">7 pm until whenever</p>
+        </li>
+      </ul>
+    </section>
 
-        <div class="sl-intro__text">
-          <p class="sl-intro__lead">Salome is an artist-run space in Brackwater, established in 2017. We work across sound, moving image, installation, and a lot of things we didn’t imagine we’d end up doing.</p>
-          <p>Over the years, we’ve become part of each other’s lives in ways that have very little to do with art. We share meals, look after one another, get on each other’s nerves, and sometimes spend entire afternoons together without getting much done. It’s a place we keep coming back to, even when we don’t have a reason to.</p>
-          <p>We open our doors for exhibitions, screenings, performances, and other events. Outside of those occasions, Salome is a working space, but we’re always happy to meet people interested in what we do. Get in touch if you’d like to visit.</p>
-        </div>
+    <section class="sl-people" aria-labelledby="sl-people-title">
+      <h2 class="sl-label" id="sl-people-title">who’s here</h2>
+      <ul class="sl-members">
+          <li class="sl-member" data-person="tonya">
+            <figure class="sl-member__photo sl-photo" data-asset="SAL-P01"><img src="../../media/sl-tonya.jpeg" width="1122" height="1402" alt="Tonya, smiling, seated in front of audio equipment and a mixing desk." loading="lazy" decoding="async"></figure>
+            <p class="sl-member__name">Tonya</p>
+            <p class="sl-member__what">experimental musician, cofounder</p>
+          </li>
+          <li class="sl-member" data-person="rob">
+            <figure class="sl-member__photo sl-photo" data-asset="SAL-P02"><img src="../../media/sl-rob.jpeg" width="1254" height="1254" alt="Rob, laughing, in a blue work shirt in a workshop with cables hanging on the wall." loading="lazy" decoding="async"></figure>
+            <p class="sl-member__name">Rob</p>
+            <p class="sl-member__what">production and installation, cofounder</p>
+          </li>
+          <li class="sl-member" data-person="grace">
+            <figure class="sl-member__photo sl-photo" data-asset="SAL-P03"><img src="../../media/sl-grace.jpeg" width="1086" height="1448" alt="Grace in a leather jacket at a café table with a cup of coffee." loading="lazy" decoding="async"></figure>
+            <p class="sl-member__name">Grace</p>
+            <p class="sl-member__what">graphic designer and photographer</p>
+          </li>
+          <li class="sl-member" data-person="milo">
+            <figure class="sl-member__photo sl-photo" data-asset="SAL-P04"><img src="../../media/sl-milo.jpeg" width="1122" height="1402" alt="Milo in a black and red animal head and paint-spattered clothes, sitting in a plastic chair outside at night." loading="lazy" decoding="async"></figure>
+            <p class="sl-member__name">Milo</p>
+            <p class="sl-member__what">fabricator and creature artist</p>
+          </li>
+          <li class="sl-member" data-person="sophie">
+            <figure class="sl-member__photo sl-photo" data-asset="SAL-P05"><img src="../../media/sl-sophie.jpeg" width="1448" height="1086" alt="Sophie, blurred, turning towards the camera beside a projector and a projection screen." loading="lazy" decoding="async"></figure>
+            <p class="sl-member__name">Sophie</p>
+            <p class="sl-member__what">projection and moving image artist</p>
+          </li>
+          <li class="sl-member" data-person="ulises">
+            <figure class="sl-member__photo sl-photo" data-asset="SAL-P06"><img src="../../media/sl-ulises.jpeg" width="723" height="717" alt="Ulises sitting by the harbor, cranes behind him." loading="lazy" decoding="async"></figure>
+            <p class="sl-member__name">Ulises</p>
+            <p class="sl-member__what">around most days</p>
+          </li>
+      </ul>
+    </section>
+
+    <section class="sl-talk" aria-labelledby="sl-talk-title">
+      <div class="sl-talk__head">
+        <h2 class="sl-label sl-talk__title" id="sl-talk-title"><a href="salomeRoom.html">the room <span aria-hidden="true">↗</span></a></h2>
+        <p class="sl-talk__line">things we talk about.</p>
+      </div>
+      <div class="sl-chats">
+<!-- build:excerpts -->
+        <article class="sl-chat" aria-labelledby="sl-chat-upstairs">
+          <h3 class="sl-chat__where" id="sl-chat-upstairs"><a href="salomeRoom.html#upstairs"><span class="rm-vh">open the conversation: </span>upstairs</a></h3>
+          <ol class="sl-chat__msgs">
+            <li class="rm-msg" data-sent="2026-12-02T10:04"><span class="rm-av is-photo" data-person="grace" aria-hidden="true"><img src="../../media/sl-grace.jpeg" width="120" height="160" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Grace</span> <time class="rm-msg__time" datetime="2026-12-02T10:04">10:04 am</time></p><p class="rm-msg__text">Has anyone been upstairs this morning?</p><figure class="rm-attach rm-attach--photo" data-asset="SAL-A01"><img src="../../media/sl-upstairs-interior.jpeg" width="1448" height="1086" alt="A long upstairs room with sofas, tables and equipment in the foreground, a row of windows along one side, and the floor extending far into the distance." loading="lazy" decoding="async"></figure></li>
+            <li class="rm-msg" data-sent="2026-12-02T10:05"><span class="rm-av is-photo" data-person="sophie" aria-hidden="true"><img src="../../media/sl-sophie.jpeg" width="120" height="90" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Sophie</span> <time class="rm-msg__time" datetime="2026-12-02T10:05">10:05 am</time></p><p class="rm-msg__text rm-msg__text--loud" data-effect="slam">GRACE????</p></li>
+            <li class="rm-msg" data-sent="2026-12-02T10:05"><span class="rm-av is-photo" data-person="grace" aria-hidden="true"><img src="../../media/sl-grace.jpeg" width="120" height="160" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Grace</span> <time class="rm-msg__time" datetime="2026-12-02T10:05">10:05 am</time></p><p class="rm-msg__text">Come over</p></li>
+            <li class="rm-msg" data-sent="2026-12-02T10:07"><span class="rm-av is-photo" data-person="rob" aria-hidden="true"><img src="../../media/sl-rob.jpeg" width="120" height="120" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Rob</span> <time class="rm-msg__time" datetime="2026-12-02T10:07">10:07 am</time></p><p class="rm-msg__text">It wasn’t like that when I locked up last night.</p></li>
+          </ol>
+        </article>
+        <article class="sl-chat" aria-labelledby="sl-chat-festival-documentation">
+          <h3 class="sl-chat__where" id="sl-chat-festival-documentation"><a href="salomeRoom.html#festival-documentation"><span class="rm-vh">open the conversation: </span>festival documentation</a></h3>
+          <ol class="sl-chat__msgs">
+            <li class="rm-msg" data-sent="2026-12-02T14:18"><span class="rm-av is-photo" data-person="tonya" aria-hidden="true"><img src="../../media/sl-tonya.jpeg" width="120" height="150" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Tonya</span> <time class="rm-msg__time" datetime="2026-12-02T14:18">2:18 pm</time></p><p class="rm-msg__text">excusi, but who is we</p></li>
+            <li class="rm-msg" data-sent="2026-12-02T14:19"><span class="rm-av is-photo" data-person="rob" aria-hidden="true"><img src="../../media/sl-rob.jpeg" width="120" height="120" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Rob</span> <time class="rm-msg__time" datetime="2026-12-02T14:19">2:19 pm</time></p><p class="rm-msg__text">Fair… Nina and I liked the name</p></li>
+            <li class="rm-msg" data-sent="2026-12-02T14:19"><span class="rm-av is-photo" data-person="tonya" aria-hidden="true"><img src="../../media/sl-tonya.jpeg" width="120" height="150" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Tonya</span> <time class="rm-msg__time" datetime="2026-12-02T14:19">2:19 pm</time></p><p class="rm-msg__text">ok see this is what i mean</p></li>
+            <li class="rm-msg rm-msg--cont" data-sent="2026-12-02T14:19"><p class="rm-msg__from rm-vh">Tonya</p><p class="rm-msg__text">you two have these conversations in bed and then tell me what you have decided</p></li>
+            <li class="rm-msg rm-msg--cont" data-sent="2026-12-02T14:19"><p class="rm-msg__from rm-vh">Tonya</p><p class="rm-msg__text">i thought we agreed we were all having this baby together</p></li>
+          </ol>
+        </article>
+        <article class="sl-chat" aria-labelledby="sl-chat-artist-statement">
+          <h3 class="sl-chat__where" id="sl-chat-artist-statement"><a href="salomeRoom.html#artist-statement"><span class="rm-vh">open the conversation: </span>artist statement</a></h3>
+          <ol class="sl-chat__msgs">
+            <li class="rm-msg" data-sent="2026-12-02T18:17"><span class="rm-av is-photo" data-person="sophie" aria-hidden="true"><img src="../../media/sl-sophie.jpeg" width="120" height="90" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Sophie</span> <time class="rm-msg__time" datetime="2026-12-02T18:17">6:17 pm</time></p><p class="rm-msg__text">i just dont know how much of myself im supposed to give these people</p></li>
+            <li class="rm-msg" data-sent="2026-12-02T18:20"><span class="rm-av is-photo" data-person="tonya" aria-hidden="true"><img src="../../media/sl-tonya.jpeg" width="120" height="150" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Tonya</span> <time class="rm-msg__time" datetime="2026-12-02T18:20">6:20 pm</time></p><p class="rm-msg__text">alternatively, you could tell them you’re a heterosexual man and see if that helps haha</p></li>
+            <li class="rm-msg" data-sent="2026-12-02T18:21"><span class="rm-av is-photo" data-person="sophie" aria-hidden="true"><img src="../../media/sl-sophie.jpeg" width="120" height="90" alt="" loading="lazy" decoding="async"></span><p class="rm-msg__from"><span class="rm-msg__name">Sophie</span> <time class="rm-msg__time" datetime="2026-12-02T18:21">6:21 pm</time></p><p class="rm-msg__text">lmaooo</p></li>
+            <li class="rm-msg rm-msg--cont" data-sent="2026-12-02T18:21"><p class="rm-msg__from rm-vh">Sophie</p><p class="rm-msg__text">finally a use for my old passport</p><p class="rm-reacts"><span class="rm-vh">reactions: </span><span class="rm-react" title="Grace and Tonya"><span aria-hidden="true">😭 <span class="rm-react__n">2</span></span><span class="rm-vh">😭 from Grace and Tonya</span></span></p></li>
+          </ol>
+        </article>
+<!-- /build:excerpts -->
       </div>
     </section>
 
-    <!-- Directory -->
-    <section class="sl-directory" id="sl-directory" aria-labelledby="sl-directory-title">
-      <h2 id="sl-directory-title" class="sl-display">WHO’S HERE</h2>
-
-      <div class="sl-directory__switch" role="tablist" aria-label="WHO’S HERE" hidden>
-        <button type="button" role="tab" id="sl-tab-members" aria-controls="sl-panel-members" aria-selected="true">members</button>
-        <span class="sl-directory__slash" aria-hidden="true">/</span>
-        <button type="button" role="tab" id="sl-tab-guests" aria-controls="sl-panel-guests" aria-selected="false" tabindex="-1">guest members</button>
-      </div>
-
-      <div class="sl-directory__panels">
-        <div class="sl-directory__panel" id="sl-panel-members" role="tabpanel" aria-labelledby="sl-tab-members">
-          <h3 class="sl-directory__heading">MEMBERS</h3>
-          <ul class="sl-index">
-            <li class="sl-index__row">
-              <span class="sl-index__name">Tonya</span>
-              <span class="sl-index__detail">sound / electronic music</span>
-            </li>
-            <li class="sl-index__row">
-              <span class="sl-index__name">Rob</span>
-              <span class="sl-index__detail">installation / production</span>
-            </li>
-            <li class="sl-index__row">
-              <span class="sl-index__name">Grace</span>
-              <span class="sl-index__detail">writing / photography</span>
-            </li>
-            <li class="sl-index__row">
-              <span class="sl-index__name">Milo</span>
-              <span class="sl-index__detail">objects / fabrication</span>
-            </li>
-            <li class="sl-index__row">
-              <span class="sl-index__name">Sophie</span>
-              <span class="sl-index__detail">moving image / projection</span>
-            </li>
-            <li class="sl-index__row">
-              <span class="sl-index__name">Ulises</span>
-              <span class="sl-index__detail">around most days</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="sl-directory__panel" id="sl-panel-guests" role="tabpanel" aria-labelledby="sl-tab-guests">
-          <h3 class="sl-directory__heading">GUEST MEMBERS</h3>
-          <ul class="sl-index sl-index--guests">
-            <li class="sl-index__row">
-              <span class="sl-index__name">Inez</span>
-              <span class="sl-index__detail">textiles / moving mechanisms</span>
-            </li>
-            <li class="sl-index__row">
-              <span class="sl-index__name">Joaquín</span>
-              <span class="sl-index__detail">sound / field recording</span>
-            </li>
-            <li class="sl-index__row">
-              <span class="sl-index__name">Mae</span>
-              <span class="sl-index__detail">printmaking / publications</span>
-            </li>
-            <li class="sl-index__row">
-              <span class="sl-index__name">Teo</span>
-              <span class="sl-index__detail">video / editing</span>
-            </li>
-          </ul>
-          <p class="sl-past">previous guest members, 2017–2025. visit us to know more.</p>
-        </div>
-      </div>
+    <div class="sl-pair">
+    <section class="sl-work" aria-labelledby="sl-work-title">
+      <h2 class="sl-label" id="sl-work-title"><a href="salomeProjects.html">projects <span aria-hidden="true">↗</span></a></h2>
+      <p class="sl-work__line">work made here, individually and together.</p>
+      <ul class="sl-work__list">
+        <li><a class="sl-thumb" href="salomeProjects.html#low-tide"><img src="../../media/sl-harbor-still.jpeg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="sl-thumb__name">LOW TIDE</span> <span class="sl-thumb__what">sound installation and projection mapping, 2026</span></a></li>
+        <li><a class="sl-thumb" href="salomeProjects.html#currents"><img src="../../media/sl-currents-still.jpeg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="sl-thumb__name">currents</span> <span class="sl-thumb__what">responsive audiovisual installation</span></a></li>
+        <li><a class="sl-thumb" href="salomeProjects.html#flow"><img src="../../media/sl-flow-still.jpeg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="sl-thumb__name">flow</span> <span class="sl-thumb__what">generative simulation and projection, 2026</span></a></li>
+      </ul>
     </section>
 
-    <!-- The room -->
-    <section class="sl-roomentry" aria-labelledby="sl-roomentry-title">
-      <h2 id="sl-roomentry-title" class="sl-display sl-roomentry__title">THE ROOM</h2>
-      <div class="sl-roomentry__body">
-        <p class="sl-roomentry__line">messages, shared documents, things that need doing.</p>
-        <a class="sl-roomentry__enter" href="salomeRoom.html">enter the room <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section class="sl-ahead" aria-labelledby="sl-projects-title">
-      <a class="sl-ahead__item sl-ahead__item--projects" href="salomeProjects.html">
-        <h2 id="sl-projects-title" class="sl-display sl-ahead__title">PROJECTS <span class="sl-ahead__arrow" aria-hidden="true">↗</span></h2>
-        <p>work made here, individually and together.</p>
-      </a>
-    </section>
-
-    <!-- Visit -->
     <section class="sl-visit" id="sl-visit" aria-labelledby="sl-visit-title">
-      <h2 id="sl-visit-title" class="sl-display sl-visit__title">VISIT</h2>
       <div class="sl-visit__text">
+        <h2 class="sl-label" id="sl-visit-title">visit</h2>
         <p>Salome is a working space near the old downtown in Brackwater.</p>
         <p>We open for exhibitions, screenings, performances, and occasional workshops. Outside those events, visits are usually arranged in advance.</p>
-        <p>Upcoming events are listed in the room.</p>
-        <p class="sl-visit__links"><span class="sl-visit__contact">contact: salome at brackwater dot com</span></p>
+        <p class="sl-visit__contact">contact: salome at brackwater dot com</p>
       </div>
     </section>
+    </div>
 
   </main>
 
-  <footer class="sl-footer">
-    <a class="sl-footer__mark" href="salome.html" aria-label="SALOME, home"><span aria-hidden="true">SALOME</span></a>
+  <footer class="sl-foot">
+    <a class="sl-foot__mark" href="salome.html">SALOME</a>
+    <span class="sl-foot__links"><a href="salome.html">home</a> · <a href="salomeRoom.html">the room</a> · <a href="salomeProjects.html">projects</a></span>
   </footer>
 
   <script src="../../scripts/salome.js"></script>

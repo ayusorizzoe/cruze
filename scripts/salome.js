@@ -1,57 +1,37 @@
 /* ========== MAIN ========== */
-(function () {
-  'use strict';
-  var bar = document.querySelector('.sl-bar');
-  if (!bar) return;
-  var root = document.documentElement;
-  var SHOW_AFTER = 80;
-  root.classList.add('sl-bar-auto');
-  var queued = false;
-  function update() {
-    queued = false;
-    root.classList.toggle('sl-bar-on', window.scrollY > SHOW_AFTER);
-  }
-  window.addEventListener('scroll', function () {
-    if (!queued) { queued = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-})();
+/* The Salome bar stays visible on every page (it used to hide until the reader scrolled). */
+
+/* Photographs (completed 2026-12-02). This registry is the single list of Salome's photographs.
+   The images are written into the HTML itself, with sizes, so they load without this script and never shift the layout:
+   - the room and the homepage excerpts (attachments and avatars) are generated from this list by tools/salome/build.py;
+   - the homepage and projects pages carry the same files, dimensions and alt text by hand (build.py checks them).
+   Files live in media/ as "<file>.jpeg" at the photograph's own size, one file each, named with the site
+   prefix "sl-" (since 2026-12-03; the resized copies are archived). The portraits P01–P06 are also the members' room avatars. Originals are archived outside the repository.
+   Keep the block between the markers strict JSON: build.py reads it. */
+var SALOME_ASSETS = /* assets:begin */ {
+  "SAL-C01": { "file": "sl-collective", "w": 1441, "h": 913, "alt": "Six people on a street at night outside a storefront with a Salome sign, carrying a red sofa; one sits on it, one wears a black and red animal head." },
+  "SAL-P01": { "file": "sl-tonya", "w": 1122, "h": 1402, "alt": "Tonya, smiling, seated in front of audio equipment and a mixing desk." },
+  "SAL-P02": { "file": "sl-rob", "w": 1254, "h": 1254, "alt": "Rob, laughing, in a blue work shirt in a workshop with cables hanging on the wall." },
+  "SAL-P03": { "file": "sl-grace", "w": 1086, "h": 1448, "alt": "Grace in a leather jacket at a café table with a cup of coffee." },
+  "SAL-P04": { "file": "sl-milo", "w": 1122, "h": 1402, "alt": "Milo in a black and red animal head and paint-spattered clothes, sitting in a plastic chair outside at night." },
+  "SAL-P05": { "file": "sl-sophie", "w": 1448, "h": 1086, "alt": "Sophie, blurred, turning towards the camera beside a projector and a projection screen." },
+  "SAL-P06": { "file": "sl-ulises", "w": 723, "h": 717, "alt": "Ulises sitting by the harbor, cranes behind him." },
+  "SAL-A01": { "file": "sl-upstairs-interior", "w": 1448, "h": 1086, "alt": "A long upstairs room with sofas, tables and equipment in the foreground, a row of windows along one side, and the floor extending far into the distance." },
+  "SAL-A02": { "file": "sl-dale-grace", "w": 1536, "h": 1024, "alt": "A woman in a black dress and a man in sunglasses walking out of a hotel entrance, partly hidden by shrubs and a parked car." },
+  "SAL-B01": { "file": "sl-upstairs-exterior", "w": 1236, "h": 876, "alt": "A two-storey stucco building with three upstairs windows and a glass shopfront marked Salome." },
+  "SAL-L01": { "file": "sl-low-tide-cranes", "w": 1158, "h": 754, "alt": "Harbor cranes at dusk with a lattice of purple and blue light projected onto them." },
+  "SAL-L02": { "file": "sl-low-tide-facade", "w": 1191, "h": 779, "alt": "Two industrial building facades at night covered in a projected lattice of purple and blue light, a crowd in silhouette below." },
+  "SAL-W02": { "file": "sl-flow-gallery", "w": 1023, "h": 639, "alt": "A large blue and pink projection on a gallery wall, two people in silhouette in the foreground." }
+} /* assets:end */;
 
 /* Home */
 (function () {
   'use strict';
 
-  if (!document.querySelector('.sl-wordmark')) return;
+  if (!document.body.classList.contains('sl-home')) return;
 
   document.documentElement.classList.add('sl-js-root');
   document.body.classList.add('sl-js');
-
-  /* Wordmark */
-
-  (function fitWordmarks() {
-    var marks = [
-      { el: document.querySelector('.sl-wordmark'), scale: 1 },
-      { el: document.querySelector('.sl-footer__mark span'), scale: 1.03 }
-    ].filter(function (m) { return m.el; });
-
-    function fit() {
-      marks.forEach(function (m) {
-        var box = m.el.closest('.sl-opening, .sl-footer');
-        var cs = getComputedStyle(box);
-        var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        var target = m.el.classList.contains('sl-wordmark') ? m.el : m.el.parentNode;
-        target.style.fontSize = '100px';
-        var range = document.createRange();
-        range.selectNodeContents(target);
-        var w = range.getBoundingClientRect().width;
-        if (w) target.style.fontSize = (100 * avail / w * m.scale).toFixed(2) + 'px';
-      });
-    }
-
-    fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    window.addEventListener('resize', fit);
-  })();
 
   /* Directory */
 
@@ -632,7 +612,50 @@
   });
 })();
 
+/* Loud messages (all capitals): a one-shot "loud" effect, like the Messages bubble effect, the first time each
+   comes into view; tapping it plays it again. The message text is untouched (wrapped in a span for the effect).
+   Nothing happens with reduced motion. */
+(function () {
+  'use strict';
+  var texts = document.querySelectorAll('.rm-msg__text--loud');
+  if (!texts.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  var spans = Array.prototype.map.call(texts, function (p) {
+    var span = document.createElement('span');
+    /* three variations, chosen per message by tools/salome/build.py: loud (swell and shake), slam (a shouted name), echo (laughter) */
+    span.className = 'rm-loud rm-loud--' + (p.getAttribute('data-effect') || 'loud');
+    span.setAttribute('data-text', p.textContent);
+    while (p.firstChild) span.appendChild(p.firstChild);
+    p.appendChild(span);
+    span.addEventListener('animationend', function (e) {
+      if (e.target === span) span.classList.remove('is-shouting');
+    });
+    span.addEventListener('click', function () { shout(span); });
+    return span;
+  });
+
+  function shout(span) {
+    if (reduce.matches) return;
+    span.classList.remove('is-shouting');
+    void span.offsetWidth;
+    span.classList.add('is-shouting');
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      /* a short pause so a reader sees the message before it shouts */
+      setTimeout(function () { shout(entry.target); }, 220);
+    });
+  }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+  spans.forEach(function (s) { io.observe(s); });
+})();
+
 /* ========== ROOM ========== */
+/* Third revision: the room is the conversations. Documents, dialogs and print views were retired (archived 2026-12-02). */
 (function () {
   'use strict';
 
@@ -640,9 +663,17 @@
 
   var BASE_ADDRESS = 'salome.art/room';
   var BASE_TITLE = 'The room | Salome';
-  var PRINTABLE = ['shared-calendar', 'access-to-the-space'];
-  var CATEGORIES = ['conversations', 'documents', 'notices'];
   var NO_SUBJECT = '(no subject)';
+  /* Retired addresses go to the nearest surviving place (a thread, the room, or the homepage) */
+  var ALIASES = {
+    'the-upstairs-window': 'upstairs',
+    'saturday': 'photos-for-saturday',
+    'building-notes': 'upstairs',
+    'the-exhibition': '', 'equipment': '', 'notices': '', 'documents': '',
+    'shared-calendar': 'salome.html#sl-next',
+    'upcoming-events': 'salome.html#sl-next',
+    'access-to-the-space': 'salome.html#sl-visit'
+  };
 
   var root = document.body;
   var side = document.getElementById('rm-home');
@@ -650,10 +681,16 @@
   var sw = side.querySelector('.rm-switch');
   var links = Array.prototype.slice.call(nav.querySelectorAll('.rm-nav__link'));
   var entries = Array.prototype.slice.call(document.querySelectorAll('.rm-entry'));
-  var narrow = window.matchMedia('(max-width: 720px)');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   var current = null;
+
+  /* Old print addresses (?print=…) now open the room or its nearest replacement */
+  var printed = new URLSearchParams(location.search).get('print');
+  if (printed) {
+    var target = ALIASES[printed];
+    if (target && target.indexOf('salome.html') === 0) { location.replace(target); return; }
+    history.replaceState(null, '', location.pathname + (target ? '#' + target : ''));
+  }
 
   root.classList.add('sl-js', 'rm-js');
 
@@ -695,141 +732,22 @@
     });
   });
 
-  /* Dialog */
+  /* Phones: the open thread fills the screen; this button goes back to the list */
 
-  var DIALOGS = {
-    'new': {
-      title: 'new conversation',
-      text: 'only Salome members and guest members can start conversations.'
-    },
-    reply: {
-      title: 'reply to conversation',
-      text: 'only Salome members and guest members can reply to conversations.'
-    }
-  };
-  var dialog = document.getElementById('rm-dialog');
-  var dialogClose = dialog.querySelector('.rm-dialog__close');
-  var opener = null;
-  var nativeDialog = typeof dialog.showModal === 'function';
-
-  function openDialog(kind, btn) {
-    opener = btn;
-    dialog.querySelector('.rm-dialog__title').textContent = DIALOGS[kind].title;
-    dialog.querySelector('.rm-dialog__text').textContent = DIALOGS[kind].text;
-    if (nativeDialog) dialog.showModal();
-    else dialog.setAttribute('open', '');
-    dialogClose.focus();
-  }
-
-  function closeDialog() {
-    if (nativeDialog) { if (dialog.open) dialog.close(); }
-    else { dialog.removeAttribute('open'); afterClose(); }
-  }
-
-  function afterClose() {
-    if (opener) opener.focus();
-    opener = null;
-  }
-
-  dialog.addEventListener('close', afterClose);
-  dialogClose.addEventListener('click', closeDialog);
-  dialog.addEventListener('click', function (e) { if (e.target === dialog) closeDialog(); });
-  if (!nativeDialog) {
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && dialog.hasAttribute('open')) closeDialog();
-    });
-  }
-
-  document.querySelectorAll('[data-dialog]').forEach(function (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      openDialog(btn.getAttribute('data-dialog'), btn);
-    });
-  });
-
-  /* Expandable documents */
-
-  function setOpen(btn, open) {
-    var target = document.getElementById(btn.getAttribute('aria-controls'));
-    target.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = btn.getAttribute(open ? 'data-close' : 'data-open');
-    if (target.classList.contains('rm-plan')) sizePlan(target);
-    var scroller = target.querySelector('.rm-plan__sheets');
-    if (scroller) {
-      if (open) {
-        scroller.setAttribute('tabindex', '0');
-        scroller.setAttribute('role', 'group');
-        scroller.setAttribute('aria-label', 'floor plans, enlarged');
-      } else {
-        scroller.removeAttribute('tabindex');
-        scroller.removeAttribute('role');
-        scroller.removeAttribute('aria-label');
-      }
-    }
-  }
-
-  function sizePlan(plan) {
-    plan.style.width = '';
-    if (!plan.classList.contains('is-open') || narrow.matches || !plan.offsetParent) return;
-    var main = document.getElementById('rm-main');
-    var right = document.documentElement.clientWidth - parseFloat(getComputedStyle(main).paddingRight);
-    var w = Math.min(1240, right - plan.getBoundingClientRect().left);
-    if (w > plan.parentNode.clientWidth) plan.style.width = w + 'px';
-  }
-  window.addEventListener('resize', function () {
-    document.querySelectorAll('.rm-plan').forEach(sizePlan);
-  });
-
-  var toggles = Array.prototype.slice.call(document.querySelectorAll('.rm-doc__toggle'));
-  toggles.forEach(function (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
-      setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
-    });
-  });
-
-  /* Print view */
-
-  var printId = new URLSearchParams(location.search).get('print');
-  if (PRINTABLE.indexOf(printId) !== -1) {
-    var doc = document.getElementById(printId);
-    root.classList.add('rm-print');
-    side.hidden = true;
-    entries.forEach(function (e) { e.hidden = e !== doc; });
-    toggles.forEach(function (btn) { if (doc.contains(btn)) setOpen(btn, true); });
-    var bar = document.getElementById('rm-printbar');
-    bar.hidden = false;
-    bar.querySelector('.rm-printbar__back').setAttribute('href', 'salomeRoom.html#' + printId);
-    bar.querySelector('.rm-printbar__print').addEventListener('click', function () { window.print(); });
-    document.title = printId + '.pdf | ' + BASE_TITLE;
-    document.documentElement.setAttribute('data-browser-address', BASE_ADDRESS + '/' + printId + '.pdf');
-    return;
-  }
-
-  /* Mobile */
-
-  function setSwitch(open) {
-    sw.setAttribute('aria-expanded', open ? 'true' : 'false');
-    side.classList.toggle('is-switching', open);
-  }
   sw.hidden = false;
-  sw.addEventListener('click', function () {
-    setSwitch(sw.getAttribute('aria-expanded') !== 'true');
-  });
-  document.addEventListener('keydown', function (e) {
-    if (dialog.open || dialog.hasAttribute('open')) return;
-    if (e.key === 'Escape' && sw.getAttribute('aria-expanded') === 'true') {
-      setSwitch(false);
-      sw.focus();
-    }
-  });
-  document.addEventListener('click', function (e) {
-    if (!side.contains(e.target)) setSwitch(false);
-  });
+  sw.addEventListener('click', function () { location.hash = 'rm-home'; });
 
   /* Address */
+
+  function resolveAlias() {
+    var raw = decodeURIComponent(location.hash.slice(1));
+    if (!Object.prototype.hasOwnProperty.call(ALIASES, raw)) return false;
+    var to = ALIASES[raw];
+    if (to.indexOf('salome.html') === 0) { location.replace(to); return true; }
+    history.replaceState(null, '', to ? '#' + to : location.pathname);
+    return false;
+  }
+  if (resolveAlias()) return;
 
   function entryFromHash() {
     var id = decodeURIComponent(location.hash.slice(1));
@@ -838,9 +756,7 @@
     return null;
   }
 
-  function addressFor(entry) {
-    return entry ? BASE_ADDRESS + '/' + entry.id : BASE_ADDRESS;
-  }
+  function addressFor(entry) { return entry ? BASE_ADDRESS + '/' + entry.id : BASE_ADDRESS; }
   document.documentElement.setAttribute('data-browser-address', addressFor(entryFromHash()));
 
   function syncBar(entry) {
@@ -855,21 +771,15 @@
 
   /* Routing */
 
-  function showHome(hash) {
+  function showHome() {
     var from = current;
     current = null;
     root.classList.add('rm-at-home');
     root.classList.remove('rm-at-entry');
     entries.forEach(function (e) { e.hidden = true; });
     links.forEach(function (a) { a.removeAttribute('aria-current'); });
-    setSwitch(false);
     document.title = BASE_TITLE;
     syncBar(null);
-    if (CATEGORIES.indexOf(hash) !== -1) {
-      var label = document.getElementById('rm-nav-' + hash);
-      if (label) label.scrollIntoView({ block: 'start' });
-      return;
-    }
     window.scrollTo(0, 0);
     if (from) {
       var link = linkFor(from);
@@ -887,30 +797,29 @@
       if (a.getAttribute('href') === '#' + entry.id) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-
     var title = entry.querySelector('.rm-entry__title');
-    var cat = entry.querySelector('.rm-entry__cat');
-    sw.querySelector('.rm-switch__cat').textContent = cat ? cat.textContent : '';
     var subject = title.textContent.trim() || NO_SUBJECT;
+    sw.querySelector('.rm-switch__cat').textContent = 'conversations';
     sw.querySelector('.rm-switch__title').textContent = subject;
-    setSwitch(false);
-
+    sw.setAttribute('aria-label', 'back to all conversations (now open: ' + subject + ')');
     document.title = subject + ' | ' + BASE_TITLE;
     syncBar(entry);
-    entry.querySelectorAll('.rm-plan').forEach(sizePlan);
-
     if (!switching || window.scrollY > 0) window.scrollTo(0, 0);
     moveFocus(title);
   }
 
   function route() {
+    if (resolveAlias()) return;
     var entry = entryFromHash();
     if (entry) showEntry(entry);
-    else showHome(decodeURIComponent(location.hash.slice(1)));
+    else showHome();
   }
 
   window.addEventListener('hashchange', route);
   route();
+  /* The browser jumps to the #anchor after load, which would hide the thread title under the bars; start at the top instead. */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('load', function () { if (current) window.scrollTo(0, 0); });
 })();
 
 /* ========== AFTERIMAGE ========== */

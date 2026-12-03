@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Town of Brackwater</title>
+  <link rel="icon" href="../../media/bw-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../media/bw-favicon-16.png" type="image/png" sizes="16x16">
   <link rel="stylesheet" href="../../css/brackwater.css">
   <link rel="stylesheet" href="../../css/cruze.css">
 </head>
@@ -20,6 +22,7 @@
 
     <div class="bw-container bw-masthead">
       <a class="bw-brand" href="brackwater.html">
+        <img class="bw-brand__seal" src="../../media/bw-seal.png" width="480" height="480" alt="">
         <span class="bw-brand__name">Town of Brackwater</span>
       </a>
       <button class="bw-nav-toggle" type="button" aria-expanded="false" aria-controls="bw-nav">Menu</button>
@@ -37,66 +40,159 @@
 
   <main id="bw-main" class="bw-container bw-layout">
 
-    <section class="bw-welcome bw-panel" aria-labelledby="bw-welcome-title">
-      <img class="bw-hero__image" src="../../media/brackwaterHeroWeb.jpeg"
-           alt="Aerial view of a wide concrete pier with shrubs growing through it, beside a channel of water, with low buildings and trees on the far shore.">
-
-      <div class="bw-welcome__body">
-        <h1 id="bw-welcome-title" class="bw-h1">Welcome to Brackwater</h1>
+    <section class="bw-block bw-welcome" aria-labelledby="bw-welcome-title">
+      <figure class="bw-block__figure">
+        <img src="../../media/bw-hero.jpeg" width="1600" height="899"
+             alt="Aerial view of a wide concrete pier with shrubs growing through it, beside a channel of water, with low buildings and trees on the far shore.">
+      </figure>
+      <div class="bw-block__text">
+        <h1 id="bw-welcome-title" class="bw-block__title bw-welcome__title">Welcome to Brackwater</h1>
+        <p>A coastal town shaped by its harbor, its people, and the water that sustains them.</p>
         <p>
-          A small coastal town of bays, marshes, and a working harbor, proud of its past and ready for
-          what comes next.
+          We’re proud to welcome a new generation of investment and opportunity, while preserving the places
+          that have brought our community together for generations.
         </p>
         <p class="bw-more-link"><a href="brackwaterAbout.html">About Brackwater &rarr;</a></p>
       </div>
     </section>
 
-    <section class="bw-panel bw-services" id="resident-services" aria-labelledby="bw-services-title">
-      <h2 id="bw-services-title" class="bw-h2">Resident Services</h2>
-      <dl class="bw-services__list">
-        <div class="bw-service" id="water">
-          <dt class="bw-service__title">Water</dt>
-          <dd class="bw-service__desc">
-            Municipal water comes from Laguna Honda Reservoir and other regional sources. Planned
-            interruptions are posted in Latest Notices. Report leaks or service problems to Public Works
-            through the municipal offices.
-          </dd>
-        </div>
-        <div class="bw-service" id="roads">
-          <dt class="bw-service__title">Roads and Drainage</dt>
-          <dd class="bw-service__desc">
-            Public Works maintains town roads, ditches, and culverts. Report blocked drainage or damaged
-            roads to the municipal offices. During flooding emergencies, call emergency services.
-          </dd>
-        </div>
-        <div class="bw-service" id="permits">
-          <dt class="bw-service__title">Permits</dt>
-          <dd class="bw-service__desc">
-            Building, development, and land use permits are issued by Planning and Permits. Applications are
-            available from the municipal offices.
-          </dd>
-        </div>
-      </dl>
-    </section>
+    <section class="bw-notices" id="latest-notices" aria-labelledby="bw-notices-title">
+      <h2 id="bw-notices-title" class="bw-notices__title">Latest Announcements</h2>
 
-    <section class="bw-panel bw-notices" id="latest-notices" aria-labelledby="bw-notices-title">
-      <h2 id="bw-notices-title" class="bw-h2">Latest Notices</h2>
+      <!-- Road closure: highway exit and library parking. Kept first as the current emergency notice. -->
+      <article class="bw-block bw-block--road" id="road-closure-notice" aria-labelledby="bw-road-title">
+        <figure class="bw-block__figure">
+          <img src="../../media/bw-forest-library.jpeg" width="1319" height="717"
+               alt="Aerial view of the town: a sharply bounded stand of very tall evergreen trees rises beside the highway among low buildings and parking lots, with marshland, a channel and the harbor cranes in the distance.">
+          <figcaption>Highway exit and entrance to the Brackwater Public Library parking lot following the overnight appearance of mature woodland.</figcaption>
+        </figure>
 
-      <article class="bw-statement" id="mayoral-statement" aria-labelledby="bw-statement-title">
-        <p class="bw-statement__label">Statement from the Office of the Mayor</p>
-        <h3 id="bw-statement-title" class="bw-statement__title">Regarding Recent Inquiries into My Personal Life</h3>
-        <p class="bw-statement__date">November 13, 2026</p>
-        <div class="bw-statement__body">
-          <p>To the people of Brackwater,</p>
+        <div class="bw-block__text">
+          <p class="bw-block__label bw-block__label--alert">Partial Road Closure</p>
+          <h3 id="bw-road-title" class="bw-block__title">Highway Exit and Public Library Parking Access</h3>
+          <p class="bw-block__meta">November 24, 2026</p>
           <p>
-            For six years, I have had the privilege of serving this town, guided by my faith in Almighty
-            God, my devotion to my family, and my belief that the strength of our community begins in the
-            home.
+            During the night of November 23, a section of mature forest appeared across the highway exit and the
+            entrance to the Brackwater Public Library parking lot. Both access points remain closed until further
+            notice. The highway remains open.
           </p>
+          <p>
+            The library will continue to operate during regular hours. Alternative parking is available behind
+            Town Hall.
+          </p>
+          <p>
+            Public Works is assessing whether the existing exit can be recovered or whether a new access road
+            will be necessary. In the meantime, patrons are reminded that walking through the forest does not
+            guarantee access to the library.
+          </p>
+          <p>
+            Tessera Systems has not yet commented on the appearance of the forest. The Town reminds residents that
+            occasional disruptions should be considered in the context of the long-term benefits of its industrial
+            partnerships.
+          </p>
+          <p>We apologize for the inconvenience.</p>
         </div>
-        <details class="bw-details bw-statement__more">
-          <summary>Read the full statement</summary>
-          <div class="bw-details__body bw-statement__body">
+      </article>
+
+      <!-- Public hearing: the opening on the page, Read more adds the rest of the hearing below it -->
+      <article class="bw-block bw-block--hearing" id="documentary-hearing" aria-labelledby="bw-hearing-title">
+        <figure class="bw-block__figure">
+          <img src="../../media/bw-council-chamber.jpeg" width="1432" height="863"
+               alt="A meeting room with rows of plastic chairs facing a long table with microphones and a lectern. Along the left wall, chairs are stacked in piles reaching the ceiling.">
+          <figcaption>Council chamber prior to the public hearing.</figcaption>
+        </figure>
+
+        <div class="bw-block__text">
+          <p class="bw-block__label">Town Council</p>
+          <h3 id="bw-hearing-title" class="bw-block__title">Public Hearing: Documentary Production and Tourism Funding</h3>
+          <p class="bw-block__meta">November 27, 2026</p>
+          <section class="bw-doc bw-council" aria-label="Transcript">
+            <div class="bw-doc__body">
+              <div class="bw-council__stage">
+              <div class="bw-council__passage bw-tx">
+                <p class="bw-tx__line"><b class="bw-tx__who">TOWN CLERK</b> <span class="bw-tx__said">The meeting is now being recorded.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">I’d like to call this meeting to order.</span></p>
+                <p class="bw-tx__note">[Noise from the rear of the chamber.]</p>
+                <p class="bw-tx__line"><b class="bw-tx__who">COUNCIL MEMBER, SEAT 2</b> <span class="bw-tx__said">Are those still coming in?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">TOWN CLERK</b> <span class="bw-tx__said">Yes. We received another thirty-six this morning.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">COUNCIL MEMBER, SEAT 2</b> <span class="bw-tx__said">Can we give them to the schools?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">TOWN CLERK</b> <span class="bw-tx__said">The schools have asked us to stop.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">Can we please move on?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">TOWN CLERK</b> <span class="bw-tx__said">The next item concerns a request for funding from the municipal tourism budget. Mrs. Cynthia Ashford.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">I’ve been speaking with a production company about developing a documentary series here in Brackwater. We’d be documenting the appearances, disappearances, exchanges, and interviewing residents about their experiences.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">COUNCIL MEMBER, SEAT 4</b> <span class="bw-tx__said">What would the documentary be about, though?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">That. I don’t think people realize how interesting this would be to someone who doesn’t live here. I’ve shown people photographs of the highway exit and they couldn’t believe it.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">RESIDENT</b> <span class="bw-tx__said">Would you need to film inside people’s homes? We had another kitchen appear in our living room last month.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Oh, really? Has this been reported? I’d be very interested in seeing it.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">RESIDENT</b> <span class="bw-tx__said">No. That’s what I’m saying. I don’t want people coming into my house.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Of course. Participation would be entirely voluntary.</span></p>
+              </div>
+              <div class="bw-council__passage bw-tx" id="bw-council-more">
+                <p class="bw-tx__line"><b class="bw-tx__who">COUNCIL MEMBER, SEAT 1</b> <span class="bw-tx__said">And this would be on television?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">That’s what I’m hoping for.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">And you’d be presenting it?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Yes.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">Have you considered having somebody come in from outside Brackwater to do that?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Why?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">Somebody with a bit more experience.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Dale, I had an audition in Houston the week before your father announced your candidacy. You asked me not to go. You said there would be other opportunities.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">That was six years ago.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">I know.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">I also think this is a particularly difficult time for us to be taking on new commitments. We have things at home that need our attention.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">What things?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">Our marriage, Cynthia.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Well, I’ve been available. I don’t know what else you’d like me to do.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">COUNCIL MEMBER, SEAT 3</b> <span class="bw-tx__said">Perhaps we could keep this to the proposal.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">I made a commitment before God. I wanted a wife. I wanted a family. I still want those things.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">You could have married a trans woman.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">That’s different, Cynthia.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Right. You’re interested in what’s between their legs, but I’m the one who has to sit next to you at church every Sunday.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">Cynthia, please. I don’t think it’s appropri…</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Oh, appropriate? Tell me about what’s appropriate.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">I wanted a traditional marriage.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Yes, and you got one. Your mother was delighted. My mother was delighted. Everybody was delighted.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">I’ve acknowledged that I allowed certain people to influence me.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Dale, you spent three months trying to get that girl to go to dinner with you. She blocked your number.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">That’s not the person I’m talking about.</span></p>
+                <p class="bw-tx__note">[Pause.]</p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Who are you talking about?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">We’re not doing this here.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">No, because apparently I don’t even know which one we’re talking about anymore. Do you know how fucking stupid I feel when I run into these women at the grocery store?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">COUNCIL MEMBER, SEAT 3</b> <span class="bw-tx__said">Mr. Mayor, I suggest we defer this item.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">Can I at least finish my presentation?</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">MAYOR ASHFORD</b> <span class="bw-tx__said">We’ll discuss it at home.</span></p>
+                <p class="bw-tx__line"><b class="bw-tx__who">CYNTHIA ASHFORD</b> <span class="bw-tx__said">It’s not your money, Dale.</span></p>
+                <p class="bw-tx__note">[Consideration of the proposal was deferred.]</p>
+              </div>
+              </div>
+              <p class="bw-council__controls">
+                <button class="bw-continue bw-council__next" type="button" aria-controls="bw-council-more" aria-describedby="bw-hearing-title" hidden>Read more</button>
+                <a class="bw-council__full" href="brackwaterRecords.html#hearing-documentary-tourism">View in Public Records <span aria-hidden="true">&rarr;</span></a>
+              </p>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <!-- Mayor's statement: the complete letter -->
+      <article class="bw-block bw-block--letter" id="mayoral-statement" aria-labelledby="bw-statement-title">
+        <figure class="bw-block__figure">
+          <img src="../../media/bw-ashfords.jpeg" width="1200" height="801"
+               alt="Dale Ashford, in a dark suit and red tie, stands on a waterfront with his arm around Cynthia Ashford, in a pale dress, before a crowd, with a harbor crane and warehouses behind them.">
+          <figcaption>Mayor Dale Ashford and Cynthia Ashford pose for photographs following his inauguration in 2020.</figcaption>
+        </figure>
+
+        <div class="bw-block__text">
+          <p class="bw-block__label">Statement from the Office of the Mayor</p>
+          <h3 id="bw-statement-title" class="bw-block__title">Regarding Recent Inquiries into My Personal Life as the Mayor of Brackwater</h3>
+          <p class="bw-block__meta">November 13, 2026</p>
+          <div class="bw-letter__body">
+            <p>To the people of Brackwater,</p>
+            <p>
+              For six years, I have had the privilege of serving this town, guided by my faith in Almighty
+              God, my devotion to my family, and my belief that the strength of our community begins in the
+              home.
+            </p>
             <p>
               Recently, members of the press have approached my office concerning matters of a deeply
               personal nature. I had hoped to address these circumstances privately, with the dignity my
@@ -107,6 +203,8 @@
               judgment, for which I take full responsibility before my wife, my family, and God.
             </p>
             <p>I ask for their forgiveness.</p>
+            <p class="bw-continue-row" hidden><button class="bw-continue" type="button" aria-controls="bw-letter-rest" aria-describedby="bw-statement-title">Read more</button></p>
+            <div class="bw-letter__rest" id="bw-letter-rest">
             <p>
               But I also ask the people of Brackwater to remember that a man’s failures do not erase a
               lifetime of service.
@@ -135,73 +233,64 @@
             </p>
             <p>I ask for your prayers, for my family, and for the continued prosperity of our community.</p>
             <p>May God bless you, and may God bless Brackwater.</p>
-            <p class="bw-statement__sign">Office of the Mayor<br>Town of Brackwater</p>
+            <p class="bw-letter__sign">Office of the Mayor<br>Town of Brackwater</p>
+            </div>
           </div>
-        </details>
+        </div>
       </article>
 
-      <article class="bw-announcement" id="laguna-honda-notice" aria-labelledby="bw-laguna-title">
-        <p class="bw-statement__label">Environmental Stewardship &middot; Laguna Honda Reservoir</p>
-        <h3 id="bw-laguna-title" class="bw-statement__title">Protecting Laguna Honda for Future Generations</h3>
-        <p class="bw-statement__date">November 10, 2026</p>
-        <figure class="bw-figure">
-          <img src="../../media/brackwaterLagunaHondaNotice.jpeg"
-               alt="Aerial view of large white industrial buildings with rooftop equipment and three cylindrical tanks, beside marshland crossed by channels of water, in low evening light.">
-          <figcaption>Industrial water infrastructure beside the wetlands.</figcaption>
-        </figure>
-        <p>
-          The Town of Brackwater remains committed to preserving Laguna Honda Reservoir, one of our
-          community’s most treasured natural resources. Through continued shoreline maintenance, habitat
-          protection, and responsible water management, we are ensuring that the reservoir remains a source
-          of pride for generations to come.
-        </p>
-        <p>
-          We are especially pleased to recognize <a href="../tessera/tessera.html">Tessera Systems</a> for its partnership in advancing
-          Brackwater’s environmental and economic future. The company’s ongoing industrial water operations
-          represent an important step toward making responsible use of the reservoir’s full potential.
-        </p>
-        <p>
-          Portions of the shoreline remain closed to the public to support these efforts. Residents are
-          reminded that unauthorized access to restricted areas may result in penalties.
-        </p>
-        <p class="bw-announcement__close">A healthier reservoir. A stronger Brackwater.</p>
-      </article>
+      <!-- More notices: the archive stops here -->
+      <div class="bw-more-notices">
+        <button class="bw-continue bw-more-notices__button" type="button" aria-controls="bw-more-notices-msg" aria-expanded="false" hidden>More notices</button>
+        <div aria-live="polite">
+          <p class="bw-more-notices__msg" id="bw-more-notices-msg">Earlier notices are not available through the current municipal website.</p>
+        </div>
+      </div>
     </section>
 
-    <aside class="bw-panel bw-calendar" id="community-events" aria-labelledby="bw-calendar-title">
-      <h2 id="bw-calendar-title" class="bw-h2">Community Events</h2>
-      <ul>
-        <li class="bw-notice" id="harbor-festival">
+    <section class="bw-section-home bw-calendar" id="community-events" aria-labelledby="bw-calendar-title">
+      <h2 id="bw-calendar-title" class="bw-h2">Culture &amp; Recreation</h2>
+      <ul class="bw-events">
+        <li class="bw-notice bw-notice--figure" id="harbor-festival">
+          <img class="bw-notice__img" src="../../media/sl-low-tide-facade.jpeg" width="1191" height="779"
+               alt="Two industrial building facades at night covered in a projected lattice of purple and blue light, a crowd in silhouette below." loading="lazy" decoding="async">
           <h3 class="bw-h3">Brackwater Harbor Festival</h3>
-          <p class="bw-notice__when">Annually in the fall &middot; Waterfront</p>
-          <p>
-            The annual waterfront arts festival, with installations and illuminated cranes, warehouses, and
-            industrial structures along the working harbor.
-          </p>
-          <p>
-            The 2026 festival ran on selected evenings from October 9 to November 1, with projections by the
-            local collective <a href="../salome/salome.html">Salome</a>.
-          </p>
+          <p>Held over two weeks each spring, summer, autumn and winter, the Brackwater Harbor Festival celebrates the Town’s industrial heritage through light installations along the historic waterfront.</p>
+          <p class="bw-notice__link"><a href="../salome/salomeProjects.html#low-tide">Visit the latest installation by Salome Collective <span aria-hidden="true">&rarr;</span></a></p>
         </li>
-        <li class="bw-notice" id="fishing-day">
-          <h3 class="bw-h3">Father &amp; Son Fishing Day</h3>
-          <p class="bw-notice__when">Spring &middot; Laguna Honda Wildlife Park</p>
-          <p>
-            A longstanding community fishing day at <a href="../lagunaHonda/lagunaHonda.html">Laguna Honda Wildlife Park</a>. Rods and bait provided.
-            Registration opens in the spring through Parks and Recreation.
-          </p>
-        </li>
-        <li class="bw-notice" id="council-meetings">
-          <h3 class="bw-h3">Town Council Meetings</h3>
-          <p class="bw-notice__when">Council Chambers, Town Hall</p>
-          <p>
-            Regular meetings are open to the public. Residents may speak during public comment, in the order
-            in which items are heard. Hearing transcripts are published in
-            <a href="brackwaterRecords.html">Public Records</a>.
-          </p>
+        <li class="bw-notice bw-notice--figure" id="laguna-honda-park">
+          <img class="bw-notice__img" src="../../media/lh-hero.jpeg" width="1536" height="1024"
+               alt="Shallow water and marsh vegetation under a wide, pale sky at Laguna Honda." loading="lazy" decoding="async">
+          <h3 class="bw-h3">Laguna Honda Wildlife Park</h3>
+          <p>Laguna Honda offers residents and visitors a place to enjoy Brackwater’s natural surroundings. The park provides opportunities for fishing, walking and wildlife observation along the shores of the Town’s freshwater reservoir.</p>
+          <p class="bw-notice__link"><a href="../lagunaHonda/lagunaHonda.html">Explore Laguna Honda Wildlife Park <span aria-hidden="true">&rarr;</span></a></p>
         </li>
       </ul>
-    </aside>
+    </section>
+
+    <section class="bw-section-home bw-services" id="resident-services" aria-labelledby="bw-services-title">
+      <h2 id="bw-services-title" class="bw-h2">Resident Services</h2>
+      <dl class="bw-services__list">
+        <div class="bw-service" id="water">
+          <dt class="bw-service__title">Water</dt>
+          <dd class="bw-service__desc">
+            Municipal water service is supplied by Laguna Honda Reservoir and other regional sources. Service
+            interruptions and access notices are published by the Town.
+          </dd>
+        </div>
+        <div class="bw-service" id="roads">
+          <dt class="bw-service__title">Roads and Drainage</dt>
+          <dd class="bw-service__desc">
+            Public Works maintains local roads, drainage systems, and culverts. Residents may report
+            maintenance concerns through the municipal offices.
+          </dd>
+        </div>
+        <div class="bw-service" id="permits">
+          <dt class="bw-service__title">Permits</dt>
+          <dd class="bw-service__desc">Building and land use permits are administered by Planning and Permits.</dd>
+        </div>
+      </dl>
+    </section>
 
   </main>
 

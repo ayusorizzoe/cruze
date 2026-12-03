@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laguna Honda Wildlife Park</title>
+  <link rel="icon" href="../../media/lh-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../media/lh-favicon-16.png" type="image/png" sizes="16x16">
   <link rel="stylesheet" href="../../css/lagunaHonda.css">
   <link rel="stylesheet" href="../../css/cruze.css">
 </head>
@@ -25,72 +27,85 @@
       </div>
     </div>
     <div class="lh-masthead">
-      <div class="lh-container">
-        <h1 class="lh-masthead__name">Laguna Honda Wildlife Park</h1>
-        <p class="lh-masthead__sub">Brackwater, coastal wetlands and reservoir</p>
+      <div class="lh-container lh-masthead__inner">
+        <img class="lh-masthead__emblem" src="../../media/lh-emblem.png" width="464" height="480" alt="">
+        <div class="lh-masthead__text">
+          <h1 class="lh-masthead__name">Laguna Honda Wildlife Park</h1>
+          <p class="lh-masthead__sub">Brackwater, coastal wetlands and reservoir</p>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="lh-main">
 
-    <div class="lh-container">
-      <section class="lh-hero" aria-label="Laguna Honda Reservoir">
-        <img class="lh-hero__img"
-             src="../../media/lagunaHondaHeroWeb.jpeg"
-             alt="Shallow water and marsh vegetation under a wide, pale sky at Laguna Honda.">
-        <div class="lh-hero__panel">
-          <h2 class="lh-hero__title">Laguna Honda Reservoir</h2>
-          <p>Shoreline trails, freshwater wetlands, and wildlife observation areas.</p>
-          <div class="lh-hero__links">
-            <a class="lh-button" href="#visit">Plan your visit</a>
-            <a class="lh-hero__more" href="lagunaHondaLogs.html">Keeper logs &rarr;</a>
+    <section class="lh-hero" aria-labelledby="lh-welcome-title">
+      <div class="lh-container">
+        <div class="lh-hero__frame">
+          <img class="lh-hero__img"
+               src="../../media/lh-hero.jpeg"
+               alt="Shallow water and marsh vegetation under a wide, pale sky at Laguna Honda, with a giraffe resting in the reeds in the distance."
+               width="1536" height="1024">
+          <div class="lh-hero__panel">
+            <h2 id="lh-welcome-title" class="lh-hero__title">Welcome to Laguna Honda</h2>
+            <p>Explore the freshwater wetlands, shoreline trails and wildlife of Laguna Honda. The park is open year-round and maintained by the Town of Brackwater.</p>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <section class="lh-section" aria-labelledby="lh-logs-title">
+    <section class="lh-section lh-keepers" aria-labelledby="lh-keepers-title">
+      <div class="lh-container">
+        <h2 id="lh-keepers-title" class="lh-h2">Meet the keepers</h2>
+        <div class="lh-keepers__grid">
+          <figure class="lh-keepers__photo">
+            <img src="../../media/lh-keepers.jpeg" alt="Ray and Danny standing beside the maintenance shed at Laguna Honda." width="761" height="1024">
+          </figure>
+          <div class="lh-keepers__intros">
+            <div class="lh-keeper">
+              <h3 class="lh-keeper__name">Ray</h3>
+              <p>I’ve worked at Laguna Honda for 42 years. Most of my work involves maintaining the facilities, monitoring the reservoir and looking after the wildlife. If you’ve visited the park before, we’ve probably met.</p>
+            </div>
+            <div class="lh-keeper">
+              <h3 class="lh-keeper__name">Danny</h3>
+              <p>i moved to Brackwater fairly recently and somehow convinced ray to give me a job. i’ve always been interested in wildlife and i’m particularly fond of the birds here. i also look after this website, so if something isn’t working, come find me at the visitor center.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lh-section lh-section--logs" aria-labelledby="lh-logs-title">
       <div class="lh-container">
         <h2 id="lh-logs-title" class="lh-h2">From the keeper logs</h2>
-
-        <div class="lh-excerpts">
-
-          <article class="lh-excerpt lh-excerpt--feature">
-            <p class="lh-excerpt__meta">
-              <span class="lh-excerpt__loc">Reservoir shoreline</span> &middot;
-              <time datetime="2026-11-06">November 6, 2026</time> &middot; Ray
-            </p>
-            <blockquote class="lh-excerpt__text" style="margin-left: 0; margin-right: 0;">
-              <p>water’s down another inch since last week, and i checked the south gauge twice to be sure. saw two black-necked stilts near the intake making enough noise for six birds, which was nice considering how few we’ve had lately.</p>
-            </blockquote>
-            <p class="lh-excerpt__more"><a href="lagunaHondaLogs.html#log-01">Read the full entry &rarr;</a></p>
-          </article>
-
-          <article class="lh-excerpt">
-            <p class="lh-excerpt__meta">
-              <span class="lh-excerpt__loc">Visitor center</span> &middot;
-              <time datetime="2026-10-18">October 18, 2026</time> &middot; Danny
-            </p>
-            <blockquote class="lh-excerpt__text" style="margin-left: 0; margin-right: 0;">
-              <p>later she said she liked my shirt, which she’s said about the last three. apparently i’m supposed to take a hint.</p>
-            </blockquote>
-            <p class="lh-excerpt__more"><a href="lagunaHondaLogs.html#log-05">Read the full entry &rarr;</a></p>
-          </article>
-
-          <article class="lh-excerpt lh-excerpt--third">
-            <p class="lh-excerpt__meta">
-              <span class="lh-excerpt__loc">Western access road</span> &middot;
-              <time datetime="2026-10-14">October 14, 2026</time> &middot; Ray
-            </p>
-            <blockquote class="lh-excerpt__text" style="margin-left: 0; margin-right: 0;">
-              <p>we’d moved it about six feet when the bottom tore open and a family of mice came running out, sending him backward so fast he nearly fell into the ditch. i laughed so hard i had to sit down, which he didn’t appreciate.</p>
-            </blockquote>
-            <p class="lh-excerpt__more"><a href="lagunaHondaLogs.html#log-06">Read the full entry &rarr;</a></p>
-          </article>
-
-        </div>
-
+        <ul class="lh-cards">
+          <li>
+            <a class="lh-card" href="lagunaHondaLogs.html#log-01">
+              <span class="lh-card__meta"><time datetime="2026-12-01">December 1, 2026</time> · Ray</span>
+              <span class="lh-card__text">Danny asked me this morning how long giraffes live. Apparently twenty-five years, which was not what I wanted to hear.</span>
+            </a>
+          </li>
+          <li>
+            <a class="lh-card lh-card--photo" href="lagunaHondaLogs.html#log-02">
+              <span class="lh-card__meta"><time datetime="2026-11-26">November 26, 2026</time> · Danny</span>
+              <span class="lh-card__text">ray caught me taking selfies with the giraffe this morning and gave me a whole lecture about maintaining a safe distance from wildlife.</span>
+              <img class="lh-card__thumb" src="../../media/lh-danny-giraffe.jpeg" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li>
+            <a class="lh-card" href="lagunaHondaLogs.html#log-03">
+              <span class="lh-card__meta"><time datetime="2026-11-19">November 19, 2026</time> · Ray</span>
+              <span class="lh-card__text">I asked if there were other things he’d missed out on doing as a boy.</span>
+            </a>
+          </li>
+          <li>
+            <a class="lh-card lh-card--photo" href="lagunaHondaLogs.html#log-04">
+              <span class="lh-card__meta"><time datetime="2026-11-12">November 12, 2026</time> · Danny</span>
+              <span class="lh-card__text">she put her headphones on me and started narrating a wildlife documentary into the microphone about two transsexuals in their natural habitat.</span>
+              <img class="lh-card__thumb" src="../../media/lh-sophie-danny.jpeg" alt="" width="933" height="594" loading="lazy" decoding="async">
+            </a>
+          </li>
+        </ul>
         <p class="lh-all-logs"><a href="lagunaHondaLogs.html">All keeper logs &rarr;</a></p>
       </div>
     </section>
@@ -98,59 +113,22 @@
     <section class="lh-section lh-section--mist" id="visit" aria-labelledby="lh-visit-title">
       <div class="lh-container">
         <h2 id="lh-visit-title" class="lh-h2">Visitor information</h2>
-
         <div class="lh-info">
           <div>
-            <h3 class="lh-h3">Trails and access</h3>
-            <p>The park is open to the public for day visits. Designated trails follow sections of the reservoir shoreline and run through the north marsh. Surfaces are mostly packed earth and can be wet after rain.</p>
-            <p>Laguna Honda covers a much larger area than its maintained visitor trails. Access beyond marked public routes is restricted, including some former trails and shoreline areas.</p>
-            <p>The visitor center is the best place to ask about current conditions and accessible routes.</p>
+            <h3 class="lh-h3">Trails and wildlife</h3>
+            <p>Visitors are welcome to explore designated shoreline trails, the north marsh and observation platforms. Some paths and platforms may be closed for maintenance. Please observe posted signs, keep dogs on a leash and avoid disturbing wildlife.</p>
+            <p>Visitors are reminded not to feed the giraffe. We are also no longer accepting donations of carrots at the visitor center.</p>
           </div>
-
           <div>
-            <h3 class="lh-h3">Observation platforms</h3>
-            <p>Observation platforms on the south and east sides of the reservoir provide views over the shallows without disturbing the birds. Some platforms and connecting paths are older, and access may be limited by maintenance conditions.</p>
-            <p>Please follow posted signs and watch your step on older boards.</p>
+            <h3 class="lh-h3">Fishing and recreation</h3>
+            <p>The public boat ramp is available during daylight hours. Fishing is permitted from the ramp and marked shoreline areas.</p>
+            <p>Father &amp; Son Fishing Day is held each spring. Registration is through Brackwater Parks and Recreation.</p>
           </div>
-
           <div>
-            <h3 class="lh-h3">Visitor guidance</h3>
-            <ul class="lh-list">
-              <li>Stay on marked trails and platforms.</li>
-              <li>Do not feed, chase, or handle wildlife.</li>
-              <li>Keep dogs on a leash.</li>
-              <li>Carry out what you carry in.</li>
-              <li>Observe posted signs and closures.</li>
-            </ul>
+            <h3 class="lh-h3">Facilities and access</h3>
+            <p>Restrooms, drinking water and trail information are available at the visitor center. The old pump house and surrounding maintenance areas remain closed to the public.</p>
+            <p>A sofa appears behind the maintenance shed each morning. Visitors are welcome to take it home, but should arrange collection with one of the keepers.</p>
           </div>
-
-          <div>
-            <h3 class="lh-h3">Boat ramp and fishing</h3>
-            <p>The public boat ramp on the reservoir is available to visitors during daylight hours for small boats and shore fishing. Fishing is permitted from the ramp and from marked shoreline areas. Father &amp; Son Fishing Day is held at the park each spring; registration is through Brackwater Parks and Recreation.</p>
-          </div>
-
-          <div>
-            <h3 class="lh-h3">Facilities</h3>
-            <p>
-              Restrooms, drinking water, and trail information are available at the visitor center.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="lh-h3">Seasonal conditions</h3>
-            <p>
-              Water levels, trail surfaces, and bird activity change through the year. Early morning is
-              usually best for wildlife, and white pelicans are seen mainly in the cooler months. Recent
-              conditions are noted in the <a href="lagunaHondaLogs.html">keeper logs</a>.
-            </p>
-          </div>
-        </div>
-
-        <div class="lh-note">
-          <h3 class="lh-h3">Access restrictions</h3>
-          <p>Public access is limited to designated trails, platforms, and recreation areas. Several former trails and shoreline access points remain closed, including areas where maintenance or staffing limitations prevent regular inspections.</p>
-          <p>Restricted areas are marked where possible with fencing and signs. The old pump house, the path behind it, and other maintenance areas are closed to the public.</p>
-          <p>Visitors should check posted notices or ask at the visitor center before entering unfamiliar areas.</p>
         </div>
       </div>
     </section>
@@ -162,7 +140,7 @@
       <section aria-labelledby="lh-f-contact">
         <h2 id="lh-f-contact" class="lh-footer__title">Laguna Honda Wildlife Park</h2>
         <p>A town-managed facility of the <a href="../brackwater/brackwater.html">Town of Brackwater</a>.</p>
-        <p>Contact information and office hours are available through the Town administration.</p>
+        <p>For questions about the park, please speak with one of the keepers at the visitor center.</p>
       </section>
       <section aria-labelledby="lh-f-links">
         <h2 id="lh-f-links" class="lh-footer__title">This website</h2>
@@ -180,7 +158,6 @@
     </div>
   </footer>
 
-  <script src="../../scripts/lagunaHonda.js"></script>
   <script src="../../scripts/cruze.js"></script>
 </body>
 </html>

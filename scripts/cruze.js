@@ -7,7 +7,7 @@
   var BROWSER = {
     name: 'Cruze',
     domain: 'cruze.com',
-    logo: 'media/cruze_Logotype.png'
+    logo: 'media/cz-logotype.png'
   };
 
   var FONT_URL = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap';
@@ -17,7 +17,7 @@
     {
       name: 'Town of Brackwater',
       description: 'Official website of the Town of Brackwater',
-      keywords: ['local government', 'town council', 'public works', 'public records', 'water', 'reservoir', 'roads', 'drainage', 'permits', 'harbor', 'festival', 'community', 'parks', 'history', 'mayor', 'statement', 'agreements', 'hearing', 'transcript', 'fishing'],
+      keywords: ['local government', 'town council', 'public works', 'public records', 'water', 'reservoir', 'roads', 'drainage', 'permits', 'harbor', 'festival', 'community', 'parks', 'history', 'mayor', 'statement', 'agreements', 'hearing', 'transcript', 'fishing', 'Brackwater Harbor Festival', 'culture', 'recreation', 'light installations', 'waterfront'],
       address: 'brackwater.gov',
       home: 'pages/brackwater/brackwater.html',
       pages: [
@@ -29,7 +29,7 @@
     {
       name: 'Laguna Honda Wildlife Park',
       description: 'Brackwater, coastal wetlands and reservoir',
-      keywords: ['wildlife', 'birds', 'reservoir', 'park', 'nature', 'wetlands', 'marsh', 'trails', 'keepers', 'logs', 'water', 'salinity', 'fishing', 'boat ramp', 'pelicans', 'spoonbills', 'pump house'],
+      keywords: ['wildlife', 'birds', 'reservoir', 'park', 'nature', 'wetlands', 'marsh', 'trails', 'keepers', 'logs', 'water', 'salinity', 'fishing', 'boat ramp', 'pelicans', 'spoonbills', 'pump house', 'giraffe', 'sofa'],
       address: 'lagunahonda.brackwater.gov',
       home: 'pages/lagunaHonda/lagunaHonda.html',
       pages: [
@@ -39,8 +39,8 @@
     }, 
     {
       name: 'Salome',
-      description: 'Salome is an artist-run space in Brackwater, established in 2017.',
-      keywords: ['art', 'artists', 'artist-run space', 'artist collective', 'collective', 'Brackwater art', 'sound', 'moving image', 'installation', 'writing', 'fabrication', 'photography', 'projection', 'exhibitions', 'screenings', 'performances', 'workshops', 'events', 'projects', 'members', 'guest members', 'Inez', 'Joaquín', 'Joaquin', 'Mae', 'Teo', 'Harbor Festival', 'currents', 'generative', 'smoke'],
+      description: 'Salome is an independent artist-run space in Brackwater. Most of what happens here is open to the public.',
+      keywords: ['art', 'artists', 'artist-run space', 'artist collective', 'collective', 'Brackwater art', 'sound', 'moving image', 'installation', 'writing', 'fabrication', 'photography', 'projection', 'exhibitions', 'screenings', 'performances', 'workshops', 'events', 'projects', 'members', 'guest members', 'Harbor Festival', 'currents', 'generative', 'smoke'],
       address: 'salome.art',
       home: 'pages/salome/salome.html',
       pages: [
@@ -50,14 +50,17 @@
     },
     {
       name: 'Tessera Systems',
-      description: 'Tessera develops AI technologies for border security, with applications in defense intelligence and commercial computing.',
-      keywords: ['Tessera', 'technology', 'ai', 'artificial intelligence', 'security', 'border', 'borders', 'border security', 'boundaries', 'boundary', 'territories', 'detection', 'tracking', 'defense', 'defense intelligence', 'military intelligence', 'intelligence', 'terrestrial', 'maritime', 'land', 'sea', 'air', 'digital', 'commercial ai', 'commercial computing', 'computing', 'infrastructure', 'Brackwater', 'Brackwater facility', 'employment', 'partnerships', 'home'],
-      address: 'tesserasystems.com/brackwater',
+      description: 'At Tessera Systems, we develop transportation technologies that bring more of the world within reach.',
+      keywords: ['Tessera', 'transportation', 'transport', 'transportation technology', 'technology', 'mobility', 'logistics', 'commercial logistics', 'critical resources', 'industrial infrastructure', 'infrastructure', 'Brackwater operations', 'Brackwater facility', 'facility', 'environmental responsibility', 'water level', 'employee access', 'artificial intelligence', 'AI', 'AI-driven', 'intelligent systems', 'computing infrastructure', 'computing', 'computational infrastructure', 'data center', 'transportation networks', 'goods'],
+      address: 'tesserasystems.com',
       home: 'pages/tessera/tessera.html',
       pages: [
-        { file: 'pages/tessera/tesseraBorderSecurity.html', address: 'tesserasystems.com/brackwater/border-security' },
-        { file: 'pages/tessera/tesseraOperations.html',     address: 'tesserasystems.com/brackwater/operations' }
+        { file: 'pages/tessera/tesseraOperations.html',     address: 'tesserasystems.com/brackwater' },
+        { file: 'pages/tessera/tesseraEmployeeAccess.html', address: 'tesserasystems.com/employee-access' }
       ]
+      // The Records Processing application (pages/tessera/tesseraRecords.html) is
+      // deliberately not listed: its records are not indexed and never appear in results.
+      // It names its own address with data-browser-address.
     }
   ];
 
